@@ -9,7 +9,7 @@
     "id": "R02",
     "desc": "Memori GPU stabil setelah 31× ganti stage (geometri & tekstur tidak menumpuk)",
     "ok": true,
-    "note": "geometri 19→19, tekstur 0→0; heap JS 8→13 MB"
+    "note": "geometri 19→0, tekstur 0→0; heap JS 9→7 MB"
   },
   {
     "id": "R03",
@@ -27,7 +27,7 @@
     "id": "R05a",
     "desc": "Tanpa internet: adegan 3D tetap tampil (Three.js disematkan)",
     "ok": true,
-    "note": "draw calls=23; permintaan luar diblokir=1"
+    "note": "draw calls=23; permintaan luar diblokir=0"
   },
   {
     "id": "R05b",
@@ -45,12 +45,12 @@
     "id": "R07",
     "desc": "Rotasi/resize saat berjalan: kanvas 3D mengikuti ukuran area dunia",
     "ok": true,
-    "note": "{\"cw\":360,\"ww\":360,\"bufW\":720,\"ch\":258,\"wh\":258}"
+    "note": "{\"cw\":360,\"ww\":360,\"bufW\":720,\"ch\":259,\"wh\":259}"
   },
   {
     "id": "R08",
-    "desc": "Bobot unduhan awal (HTML + Three.js r128) < 8 MB",
+    "desc": "Bobot unduhan awal (HTML + Three.js r128 + Baloo 2) < 8 MB",
     "ok": true,
-    "note": "satu berkas HTML (termasuk Three.js) = 0.96 MB; font web opsional"
+    "note": "HTML (termasuk Three.js) = 0.98 MB + font Baloo 2 = 32.4 KB"
   }
 ]

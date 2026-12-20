@@ -91,28 +91,27 @@ const L=require('./lib'); const EV=__dirname+'/evidence/';
   await S.t('U17b','Tombol "Coba lagi" tampil saat <3★ dan mempertahankan program',async()=>{ const vis=await p.evaluate(()=>!document.querySelector('#resRetry').hidden); await p.click('#resRetry'); await L.sleep(300); const n=(await L.boardCards(p)).length; return {ok:vis&&n===3&&!(await L.overlayOpen(p,'#ovResult')),note:'kartu setelah retry='+n}; });
   await c.ctx.close().catch(()=>{});
 
-  // hint Medium & Hard
-  c=await fresh(); p=c.page; await L.openStage(p,2); await p.select('#diff','medium'); await L.sleep(250);
-  await S.t('U13a','Medium: hint 2 berbiaya −10%',async()=>{ await hintLabels(p); await hintClick(p,0); const l=await hintLabels(p); return {ok:l[0].includes('Petunjuk 2')&&l[0].includes('−10%'),note:l.join('/')}; });
-  await c.ctx.close().catch(()=>{});
-  c=await fresh(); p=c.page; await L.openStage(p,2); await p.select('#diff','hard'); await L.sleep(250);
-  await S.t('U13b','Hard: hint 2 = −15% dan hint 3 TIDAK tersedia',async()=>{ await hintLabels(p); await hintClick(p,0); const l=await hintLabels(p); await hintClick(p,0); const after=await p.evaluate(()=>({n:document.querySelectorAll('#hintActions button').length,t:document.querySelector('#bubbleText').textContent})); const l2=await hintLabels(p); return {ok:l[0].includes('−15%')&&l2.length===0,note:l.join('/')+' | setelah hint 2: tombol='+l2.length}; });
+  // pengalih tema & ketiadaan pemilih kesulitan
+  c=await fresh(); p=c.page; await L.openMenuTab(p,'__set__');
+  await S.t('U13','Tidak ada pemilih tingkat kesulitan (#diff); pengalih tema Terang/Gelap/Ikuti perangkat bekerja',async()=>{
+    const r=await p.evaluate(()=>{
+      const hasDiff=!!document.querySelector('#diff');
+      const d=document.querySelector('#themeOpts [data-theme-opt="dark"]');
+      const l=document.querySelector('#themeOpts [data-theme-opt="light"]');
+      const a=document.querySelector('#themeOpts [data-theme-opt="auto"]');
+      d.click(); const tDark=document.documentElement.dataset.theme;
+      l.click(); const tLight=document.documentElement.dataset.theme;
+      a.click(); const tAuto=document.documentElement.dataset.theme;
+      return {hasDiff,tDark,tLight,tAuto};
+    });
+    return {ok:!r.hasDiff&&r.tDark==='dark'&&r.tLight==='light'&&r.tAuto===undefined,note:JSON.stringify(r)};
+  });
   await c.ctx.close().catch(()=>{});
 
-  // Hard + Langkah
-  c=await fresh(); p=c.page; await L.openStage(p,2); await p.select('#diff','hard'); await L.sleep(250); await b8solve(p);
+  // Langkah
+  c=await fresh(); p=c.page; await L.openStage(p,2); await b8solve(p);
   let opened=[]; for(let i=0;i<4;i++){ if(await L.overlayOpen(p,'#ovResult')){ opened.push(true); continue; } await p.click('#btnStep'); await L.sleep(120); await L.waitIdle(p); await L.sleep(1900); opened.push(await L.overlayOpen(p,'#ovResult')); }
   await S.t('U14a','Langkah: hasil langsung dinilai begitu KARTU TERAKHIR selesai (3 kartu → hasil setelah langkah ke-3)',async()=>({ok:opened[2]===true,note:'overlay terbuka setelah langkah 1–4: '+opened.join(',')}));
-  await S.t('U14b','Sulit + Langkah → pengali ×1,25; 3★ (1 kali jalankan) → skor 125',async()=>{ const d=await detail(p), s=await stars(p); return {ok:/1,25/.test(d)&&/Skor 125\b/.test(d)&&s==='3 dari 3 bintang',note:s+' | '+d}; });
-  await c.ctx.close().catch(()=>{});
-  c=await fresh(); p=c.page; await L.openStage(p,2); await p.select('#diff','hard'); await L.sleep(250); await b8solve(p); await L.runAndWait(p);
-  await S.t('U15','Sulit tanpa Langkah, benar sekali jalan → 3★, skor 150 (pengali sementara ×1,5, F13)',async()=>{ const d=await detail(p), s=await stars(p); return {ok:/Skor 150\b/.test(d)&&s==='3 dari 3 bintang',note:d}; });
-  await c.ctx.close().catch(()=>{});
-
-  // ganti kesulitan membuang kartu
-  c=await fresh(); p=c.page; await L.openStage(p,2); await p.select('#diff','hard'); await L.sleep(250); await addTap(p,2); await addTap(p,0);
-  const before=(await L.boardCards(p)).length; await p.select('#diff','easy'); await L.sleep(300); const after=(await L.boardCards(p)).length;
-  await S.t('U16','Ganti kesulitan yang membuang kartu → pemain diberi tahu (toast/pesan)',async()=>{ const toast=await p.evaluate(()=>document.querySelector('#toast').hidden?'':document.querySelector('#toast').textContent); const bub=await L.bubble(p); return {ok:before===2&&after===1&&(/dibuang|dihapus/.test(toast)||/dibuang|dihapus/.test(bub)),note:`${before} → ${after} kartu; toast="${toast}"`}; });
   await c.ctx.close().catch(()=>{});
 
   // overlay & keyboard
@@ -137,9 +136,9 @@ const L=require('./lib'); const EV=__dirname+'/evidence/';
   await S.t('U23','Tombol 🐇 mempercepat animasi (4 kartu)',async()=>({ok:t2<t1*0.7,note:`normal=${t1}ms, cepat=${t2}ms`}));
   await c.ctx.close().catch(()=>{});
 
-  // log: kebisingan saat ganti kesulitan tanpa bermain
-  c=await fresh(); p=c.page; for(const d of ['medium','hard','easy']){ await p.select('#diff',d); await L.sleep(200); }
-  await S.t('U21','Ganti kesulitan 3× tanpa bermain → TIDAK menambah entri catatan uji',async()=>{ const n=await p.evaluate(()=>window.__t.getLogs().length); return {ok:n===0,note:`entri catatan = ${n} (semua runs=0)`}; });
+  // catatan uji: hanya percobaan yang dijalankan yang dicatat
+  c=await fresh(); p=c.page; await L.openStage(p,1); await L.openStage(p,2);
+  await S.t('U21','Berpindah tahap tanpa menekan Jalankan/Langkah → TIDAK menambah entri catatan uji',async()=>{ const n=await p.evaluate(()=>window.__t.getLogs().length); return {ok:n===0,note:`entri catatan = ${n}`}; });
   await c.ctx.close().catch(()=>{});
 
   // race: Ulang lalu Jalankan saat animasi berjalan

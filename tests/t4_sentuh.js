@@ -45,10 +45,10 @@ const L=require('./lib');
   await S.t('S06','Papan bisa di-scroll dengan menggeser di kolom nomor (di luar kartu)',async()=>({ok:s2>0,note:'scrollTop='+s2+' — satu-satunya cara scroll, tidak intuitif bagi anak'}));
   await c.ctx.close();
 
-  // palet b8 Hard
-  c=await fresh(); p=c.page; await L.openStage(p,2); await p.select('#diff','hard'); await L.sleep(300);
+  // palet B03 (4 kartu) di 360px
+  c=await fresh(); p=c.page; await L.openStage(p,'s03'); await L.sleep(150);
   const pal=await p.evaluate(()=>{const P=document.querySelector('#palette'),pr=P.getBoundingClientRect();const cs=[...P.querySelectorAll('.card')].map(c=>{const r=c.getBoundingClientRect();return {t:c.textContent.trim(),full:r.left>=pr.left-1&&r.right<=pr.right+1,vis:Math.max(0,Math.min(r.right,pr.right)-Math.max(r.left,pr.left))/r.width};});return {sw:P.scrollWidth,cw:P.clientWidth,cs};});
-  await S.t('S07','Palet b8 Hard (4 kartu) muat seluruhnya di layar 360 px tanpa perlu scroll',async()=>({ok:pal.sw<=pal.cw+1,note:`isi ${pal.sw}px / tampak ${pal.cw}px; kartu terpotong: ${pal.cs.filter(x=>!x.full).map(x=>x.t+' ('+Math.round(x.vis*100)+'% tampak)').join(', ')||'-'}`}));
+  await S.t('S07','Palet B03 (4 kartu) muat seluruhnya di layar 360 px tanpa perlu scroll',async()=>({ok:pal.sw<=pal.cw+1,note:`isi ${pal.sw}px / tampak ${pal.cw}px; kartu terpotong: ${pal.cs.filter(x=>!x.full).map(x=>x.t+' ('+Math.round(x.vis*100)+'% tampak)').join(', ')||'-'}`}));
   const first=await L.rect(p,'#palette .card',0); const pr=await L.rect(p,'#palette');
   await swipe(p,{x:first.cx,y:first.cy},{x:first.cx-150,y:first.cy});
   const sl=await p.evaluate(()=>document.querySelector('#palette').scrollLeft);

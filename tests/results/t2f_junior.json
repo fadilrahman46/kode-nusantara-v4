@@ -1,0 +1,146 @@
+[
+  {
+    "id": "J01a",
+    "desc": "J01: ketuk Ulangi → Selesai muncul otomatis; ketuk Maju → masuk ke DALAM Ulangi; hitungan kartu 2/2 (Selesai tidak dihitung); kartu ke-3 ditolak",
+    "ok": true,
+    "note": "ulangi,akhir → ulangi,maju,akhir (2/2) → ulangi,maju,akhir"
+  },
+  {
+    "id": "J01b",
+    "desc": "J01: Ulangi 8 [Maju] lewat UI → menang",
+    "ok": true,
+    "note": "Delapan langkah, dua kartu!"
+  },
+  {
+    "id": "J01c",
+    "desc": "J01: Ulangi 6 → gagal dengan pesan sisa petak (bukan menang)",
+    "ok": true,
+    "note": "Masih kurang 2 petak lagi menuju lampu. Tidak apa-apa, coba lagi!"
+  },
+  {
+    "id": "J02",
+    "desc": "J02: Ulangi 3 [Maju, Kanan, Maju, Kiri] → menang",
+    "ok": true,
+    "note": "Tangga terlewati!"
+  },
+  {
+    "id": "J03a",
+    "desc": "J03: Ulangi di dalam Ulangi lewat ketukan + menutup wadah dalam dengan mengetuk Selesai; indentasi dua tingkat",
+    "ok": true,
+    "note": "ulangi,ulangi,maju,akhir✓,kanan,akhir | indentasi: - in1 in2 in1 in1 - | Kebun terkelilingi!"
+  },
+  {
+    "id": "J03b",
+    "desc": "Kode semu bersarang berindentasi benar",
+    "ok": true,
+    "note": "\"ulangi 4 kali:\\n    ulangi 3 kali:\\n        maju()\\n    belok_kanan()\""
+  },
+  {
+    "id": "J03c",
+    "desc": "Menghapus kartu Ulangi (tombol Delete) ikut membuang Selesai pasangannya",
+    "ok": true,
+    "note": "maju"
+  },
+  {
+    "id": "J04-v0",
+    "desc": "J04 (keadaan 0): Selama ada jalan di depan [Maju] → menang",
+    "ok": true,
+    "note": "Berhenti tepat di tembok!"
+  },
+  {
+    "id": "J04-v1",
+    "desc": "J04 (keadaan 1): Selama ada jalan di depan [Maju] → menang",
+    "ok": true,
+    "note": "Berhenti tepat di tembok!"
+  },
+  {
+    "id": "J04-v2",
+    "desc": "J04 (keadaan 2): Selama ada jalan di depan [Maju] → menang",
+    "ok": true,
+    "note": "Berhenti tepat di tembok!"
+  },
+  {
+    "id": "J04x",
+    "desc": "J04: Ulangi 5 [Maju] menang di jalan 5 petak tetapi DITOLAK karena keadaan lain gagal",
+    "ok": true,
+    "note": "Berhasil untuk satu keadaan, tapi belum untuk keadaan lain (jalan 3 petak): Duk! Ada tembok di depan Bit."
+  },
+  {
+    "id": "J05-v0",
+    "desc": "J05 (keadaan 0): Selama TIDAK tembok DAN TIDAK lubang [Maju] lewat picker → menang",
+    "ok": true,
+    "note": "⠿🔄Selama TIDAK ada tembok di depan DAN TIDAK ada lubang di depan | Tidak menabrak, tidak tercebur!"
+  },
+  {
+    "id": "J05-v1",
+    "desc": "J05 (keadaan 1): Selama TIDAK tembok DAN TIDAK lubang [Maju] lewat picker → menang",
+    "ok": true,
+    "note": "⠿🔄Selama TIDAK ada tembok di depan DAN TIDAK ada lubang di depan | Tidak menabrak, tidak tercebur!"
+  },
+  {
+    "id": "J05-v2",
+    "desc": "J05 (keadaan 2): Selama TIDAK tembok DAN TIDAK lubang [Maju] lewat picker → menang",
+    "ok": true,
+    "note": "⠿🔄Selama TIDAK ada tembok di depan DAN TIDAK ada lubang di depan | Tidak menabrak, tidak tercebur!"
+  },
+  {
+    "id": "J05-v3",
+    "desc": "J05 (keadaan 3): Selama TIDAK tembok DAN TIDAK lubang [Maju] lewat picker → menang",
+    "ok": true,
+    "note": "⠿🔄Selama TIDAK ada tembok di depan DAN TIDAK ada lubang di depan | Tidak menabrak, tidak tercebur!"
+  },
+  {
+    "id": "J05x",
+    "desc": "J05: hanya “TIDAK ada tembok” → tercebur di keadaan berujung lubang (pesan gagal bermakna)",
+    "ok": true,
+    "note": "Awas! Di depan Bit ada air. Tidak apa-apa, coba lagi!"
+  },
+  {
+    "id": "J06-v0",
+    "desc": "J06 (keadaan 0): Selama jalan [Jika koin→Ambil, Maju] · tutup · Jika koin→Ambil → menang",
+    "ok": true,
+    "note": "selama,jika,maju,akhir✓,jika | Semua koin terkumpul!"
+  },
+  {
+    "id": "J06-v1",
+    "desc": "J06 (keadaan 1): Selama jalan [Jika koin→Ambil, Maju] · tutup · Jika koin→Ambil → menang",
+    "ok": true,
+    "note": "selama,jika,maju,akhir✓,jika | Semua koin terkumpul!"
+  },
+  {
+    "id": "J06-v2",
+    "desc": "J06 (keadaan 2): Selama jalan [Jika koin→Ambil, Maju] · tutup · Jika koin→Ambil → menang",
+    "ok": true,
+    "note": "selama,jika,maju,akhir✓,jika | Semua koin terkumpul!"
+  },
+  {
+    "id": "J06-v3",
+    "desc": "J06 (keadaan 3): Selama jalan [Jika koin→Ambil, Maju] · tutup · Jika koin→Ambil → menang",
+    "ok": true,
+    "note": "selama,jika,maju,akhir✓,jika | Semua koin terkumpul!"
+  },
+  {
+    "id": "J06x",
+    "desc": "J06: putaran tak berujung (Selama ada jalan tanpa Maju) dihentikan dengan pesan, tombol kembali aktif",
+    "ok": true,
+    "note": "berhenti setelah 0.6 dtk (mode cepat) | Kartu Selama berputar terus tanpa henti. Pastikan kartu di dalamnya mengubah keadaan, misalnya Maju."
+  },
+  {
+    "id": "J06s",
+    "desc": "Tombol Langkah menelusuri putaran: kartu Selama disorot lagi di awal tiap putaran",
+    "ok": true,
+    "note": "0,1,0,1"
+  },
+  {
+    "id": "J06m-360x740",
+    "desc": "HP 360x740: solusi J06 (5 baris + indentasi) — tombol kontrol terlihat, kartu tidak terpotong mendatar",
+    "ok": true,
+    "note": "{\"ctl\":true,\"clipped\":0,\"n\":4,\"boardScrollX\":false}"
+  },
+  {
+    "id": "J06m-667x375",
+    "desc": "HP 667x375: solusi J06 (5 baris + indentasi) — tombol kontrol terlihat, kartu tidak terpotong mendatar",
+    "ok": true,
+    "note": "{\"ctl\":true,\"clipped\":0,\"n\":4,\"boardScrollX\":false}"
+  }
+]

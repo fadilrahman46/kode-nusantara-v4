@@ -27,13 +27,13 @@
     "id": "B2",
     "desc": "Adegan 1: semua lampu menyala dan langit senja terlihat (lapisan senja opacity 1, bintang 0)",
     "ok": true,
-    "note": "{\"d\":\"1\",\"s\":\"0\"}"
+    "note": "{\"n\":4,\"d\":\"1\",\"s\":\"0\"}"
   },
   {
     "id": "B3",
     "desc": "Adegan 2 (malam): senja memudar, bintang muncul, lampu padam satu per satu (abu-abu)",
     "ok": true,
-    "note": "{\"f\":[\"rgb(89, 99, 111)\",\"rgb(89, 99, 111)\",\"rgb(89, 99, 111)\"],\"o\":{\"d\":\"0\",\"s\":\"1\",\"c\":\"Suatu malam, perintahnya jadi kacau. Satu per satu, lampu padam.\"}}"
+    "note": "{\"f\":[\"rgb(89, 99, 111)\",\"rgb(89, 99, 111)\",\"rgb(89, 99, 111)\",\"rgb(89, 99, 111)\"],\"o\":{\"d\":\"0\",\"s\":\"1\",\"c\":\"Suatu malam, perintahnya jadi kacau. Satu per satu, lampu padam.\"}}"
   },
   {
     "id": "B4",
@@ -45,13 +45,13 @@
     "id": "B5",
     "desc": "Adegan 4: judul \"Kode Nusantara\" tampil, Si Teka hilang, lampu menyala kembali, tombol berubah \"Mulai\"",
     "ok": true,
-    "note": "{\"o\":{\"t\":\"1\",\"o\":\"0\",\"btn\":\"Mulai ▶\"},\"f\":[\"rgb(255, 194, 60)\",\"rgb(255, 194, 60)\",\"rgb(255, 194, 60)\"]}"
+    "note": "{\"o\":{\"t\":\"1\",\"o\":\"0\",\"btn\":\"Mulai\"},\"f\":[\"rgb(255, 194, 60)\",\"rgb(255, 194, 60)\",\"rgb(255, 194, 60)\",\"rgb(255, 194, 60)\"]}"
   },
   {
     "id": "B6",
     "desc": "Selesai sendiri: total sekitar 12,6 dtk (±2) tanpa interaksi, lalu overlay tertutup dan #app aktif kembali",
     "ok": true,
-    "note": "12.4 dtk, inert=false"
+    "note": "12.1 dtk, inert=false"
   },
   {
     "id": "B7",
@@ -121,7 +121,7 @@
   },
   {
     "id": "D6",
-    "desc": "Kotak centang menu \"Putar cutscene pembuka\" tercentang secara bawaan",
+    "desc": "Kotak centang menu \"Putar pembuka saat aplikasi dibuka\" tercentang secara bawaan",
     "ok": true,
     "note": ""
   },
@@ -150,58 +150,58 @@
     "note": ""
   },
   {
-    "id": "E-390x844",
-    "desc": "HP 390×844: judul, teks, dan tombol berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
+    "id": "E-844x390",
+    "desc": "HP lanskap 844×390: judul, teks, tombol Jeda dan Lewati berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
     "ok": true,
-    "note": "judul 51px, teks 21px, tombol 103×48"
+    "note": "judul 35px, teks 16px, lewati 71×46, jeda 65×46"
   },
   {
-    "id": "E2-390x844",
-    "desc": "HP 390×844: tidak ada galat konsol",
-    "ok": true,
-    "note": ""
-  },
-  {
-    "id": "E-360x640",
-    "desc": "HP kecil 360×640: judul, teks, dan tombol berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
-    "ok": true,
-    "note": "judul 47px, teks 19px, tombol 103×48"
-  },
-  {
-    "id": "E2-360x640",
-    "desc": "HP kecil 360×640: tidak ada galat konsol",
+    "id": "E2-844x390",
+    "desc": "HP lanskap 844×390: tidak ada galat konsol",
     "ok": true,
     "note": ""
   },
   {
-    "id": "E-320x568",
-    "desc": "HP sangat kecil 320×568: judul, teks, dan tombol berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
+    "id": "E-667x375",
+    "desc": "HP lanskap 667×375: judul, teks, tombol Jeda dan Lewati berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
     "ok": true,
-    "note": "judul 42px, teks 18px, tombol 103×48"
+    "note": "judul 34px, teks 16px, lewati 71×46, jeda 65×46"
   },
   {
-    "id": "E2-320x568",
-    "desc": "HP sangat kecil 320×568: tidak ada galat konsol",
+    "id": "E2-667x375",
+    "desc": "HP lanskap 667×375: tidak ada galat konsol",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "E-568x320",
+    "desc": "HP lanskap kecil 568×320: judul, teks, tombol Jeda dan Lewati berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
+    "ok": true,
+    "note": "judul 32px, teks 16px, lewati 71×46, jeda 65×46"
+  },
+  {
+    "id": "E2-568x320",
+    "desc": "HP lanskap kecil 568×320: tidak ada galat konsol",
     "ok": true,
     "note": ""
   },
   {
     "id": "E-768x1024",
-    "desc": "tablet potret 768×1024: judul, teks, dan tombol berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
+    "desc": "tablet 768×1024: judul, teks, tombol Jeda dan Lewati berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
     "ok": true,
-    "note": "judul 64px, teks 26px, tombol 103×48"
+    "note": "judul 68px, teks 24px, lewati 71×46, jeda 65×46"
   },
   {
     "id": "E2-768x1024",
-    "desc": "tablet potret 768×1024: tidak ada galat konsol",
+    "desc": "tablet 768×1024: tidak ada galat konsol",
     "ok": true,
     "note": ""
   },
   {
     "id": "E-1280x720",
-    "desc": "desktop 1280×720: judul, teks, dan tombol berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
+    "desc": "desktop 1280×720: judul, teks, tombol Jeda dan Lewati berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px",
     "ok": true,
-    "note": "judul 53px, teks 22px, tombol 103×48"
+    "note": "judul 65px, teks 24px, lewati 78×46, jeda 72×46"
   },
   {
     "id": "E2-1280x720",
@@ -211,31 +211,31 @@
   },
   {
     "id": "F1",
-    "desc": "Manifest PWA: orientation = \"portrait\"",
+    "desc": "Manifest PWA: orientation = \"landscape\"",
     "ok": true,
-    "note": "portrait"
+    "note": "landscape"
   },
   {
     "id": "F2",
-    "desc": "AndroidManifest MainActivity: android:screenOrientation=\"portrait\"",
+    "desc": "AndroidManifest MainActivity: sensorLandscape dan tanpa izin INTERNET",
     "ok": true,
     "note": ""
   },
   {
     "id": "F3",
-    "desc": "HP tegak: layar \"Putar ponselmu tegak\" tersembunyi; screen.orientation.lock(\"portrait\") dipanggil",
+    "desc": "HP mendatar: layar \"Putar ponselmu mendatar\" tersembunyi; screen.orientation.lock(\"landscape\") dipanggil",
     "ok": true,
-    "note": "[\"portrait\"]"
+    "note": "[\"landscape\"]"
   },
   {
     "id": "F4",
-    "desc": "HP diputar mendatar (844×390, tanpa muat ulang): layar \"Putar ponselmu tegak\" menutupi game",
+    "desc": "HP diputar tegak (390×844, tanpa muat ulang): layar \"Putar ponselmu mendatar\" menutupi game",
     "ok": true,
     "note": "{\"vis\":true,\"cover\":true,\"z\":\"80\",\"top\":true}"
   },
   {
     "id": "F5",
-    "desc": "Diputar kembali tegak: layar tertutup otomatis dan game bisa dipakai (tombol Jalankan dapat diklik)",
+    "desc": "Diputar kembali mendatar: layar tertutup otomatis dan game bisa dipakai (tombol Jalankan dapat diklik)",
     "ok": true,
     "note": "tersembunyi=true tombolTerjangkau=true"
   },
@@ -247,19 +247,19 @@
   },
   {
     "id": "F7",
-    "desc": "Desktop 1280×720 (mendatar, penunjuk halus): TIDAK dikunci dan layar putar tidak tampil; lock() tidak dipanggil",
+    "desc": "Desktop 1280×720 (penunjuk halus): TIDAK dikunci dan layar putar tidak tampil; lock() tidak dipanggil",
     "ok": true,
     "note": ""
   },
   {
     "id": "F8",
-    "desc": "Tablet mendatar 1024×768 (sisi pendek ≥ 600): tidak diblokir layar putar (game tetap bisa dimainkan mendatar)",
+    "desc": "Tablet tegak 768×1024 (sisi pendek ≥ 640): tidak diblokir layar putar (game tetap bisa dimainkan)",
     "ok": true,
     "note": ""
   },
   {
     "id": "F9",
-    "desc": "Otomatisasi tanpa ?putar: penjaga tidak aktif walau HP mendatar (suite tata letak 667×375 dan 844×390 tetap valid)",
+    "desc": "Otomatisasi tanpa ?putar: penjaga tidak aktif walau HP tegak (suite tata letak 360×740 tetap valid)",
     "ok": true,
     "note": ""
   }

@@ -121,7 +121,7 @@
   },
   {
     "id": "G4",
-    "desc": "Kedua gerbang: jawaban benar tidak ada di antara pengecoh; ≥ 3 pengecoh unik; kunci dua digit (ubin tidak bisa ditebak); petunjuk dan penjelasan terisi; tipe angka",
+    "desc": "Kedua gerbang: jawaban benar tidak ada di antara pengecoh; ≥ 3 pengecoh unik; kunci dua digit; petunjuk dan penjelasan terisi; jawaban angka",
     "ok": true,
     "note": ""
   },

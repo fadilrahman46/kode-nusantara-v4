@@ -28,6 +28,6 @@ const L=require('./lib');
     const r0=await L.rect(p,'#boardList .card',1); await p.mouse.click(r0.cx,r0.cy); await L.sleep(120);
     const m=await p.evaluate(()=>{ const d=document.querySelector('#pickDone').getBoundingClientRect(); return {groups:document.querySelectorAll('#pickBody .pick-group').length,done:d.bottom<=innerHeight&&d.top>=0}; });
     return {ok:m.groups===3&&m.done,note:JSON.stringify(m)}; },{w:360,h:740,dpr:2,touch:true}));
-  await S.t('LOCK','Profil baru: MB01 terkunci sampai semua Middle A selesai',async()=>{ const {page:p,ctx}=await L.newPage(b,{locked:true}); try{ await p.click('#btnMenu'); await L.sleep(100); const why=await p.evaluate(()=>(document.querySelector('.stage-item[data-id="mb01"] small')||{}).textContent||''); return {ok:/Middle A/.test(why),note:why}; } finally{ await ctx.close(); } });
+  await S.t('LOCK','Profil baru: MB01 terkunci sampai semua Middle A selesai',async()=>{ const {page:p,ctx}=await L.newPage(b,{locked:true}); try{ await L.openMenuTab(p,'Middle B'); const why=await p.evaluate(()=>(document.querySelector('.stage-item[data-id="mb01"] small')||{}).textContent||''); return {ok:/Middle A/.test(why),note:why}; } finally{ await ctx.close(); } });
   S.save(); await b.close(); process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1)});

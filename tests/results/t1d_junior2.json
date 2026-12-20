@@ -159,43 +159,43 @@
     "id": "F-j07",
     "desc": "j07: tanpa Mesin / Untuk setiap / Selama tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "atom=12, keadaan dijelajahi=6926, solusi=null"
+    "note": "atom=3, keadaan dijelajahi=824, solusi=null"
   },
   {
     "id": "F-j08",
     "desc": "j08: tanpa Mesin / Untuk setiap / Selama tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "atom=16, keadaan dijelajahi=11031, solusi=null"
+    "note": "atom=12, keadaan dijelajahi=2767, solusi=null"
   },
   {
     "id": "F-j09",
     "desc": "j09: tanpa Mesin / Untuk setiap / Selama tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "atom=48, keadaan dijelajahi=9907, solusi=null"
+    "note": "atom=12, keadaan dijelajahi=124, solusi=null"
   },
   {
     "id": "F-j10",
     "desc": "j10: tanpa Mesin / Untuk setiap / Selama tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "atom=21, keadaan dijelajahi=59126, solusi=null"
+    "note": "atom=18, keadaan dijelajahi=40206, solusi=null"
   },
   {
     "id": "F-j12",
     "desc": "j12: tanpa Mesin / Untuk setiap / Selama tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "atom=30, keadaan dijelajahi=0, solusi=null"
+    "note": "atom=2, keadaan dijelajahi=0, solusi=null"
   },
   {
     "id": "F-j13",
     "desc": "j13: tanpa Mesin / Untuk setiap / Selama tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "atom=56, keadaan dijelajahi=25, solusi=null"
+    "note": "atom=14, keadaan dijelajahi=11, solusi=null"
   },
   {
     "id": "F-j14",
     "desc": "j14: tanpa Mesin / Untuk setiap / Selama tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "atom=54, keadaan dijelajahi=1258, solusi=null"
+    "note": "atom=16, keadaan dijelajahi=191, solusi=null"
   },
   {
     "id": "M1",

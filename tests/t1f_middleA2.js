@@ -32,7 +32,7 @@ const L=require('./lib');
     for(const id of Object.keys(REF)){ const st=T.STAGES.find(s=>s.id===id); T.setStage(st); const n=st.variants.length;
       const per=[]; for(let v=0;v<n;v++){ const r=T.simulate(REF[id],v); per.push(r.ok?'ok':`v${v}: ${r.msg}`); }
       out.ref[id]={ok:per.every(x=>x==='ok'),msg:per.filter(x=>x!=='ok').join(' | '),len:cnt(REF[id]),limit:st.limit,n,
-        pal:['easy','medium','hard'].every(d=>REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette[d].includes(c.type)))};
+        pal:REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette.includes(c.type))};
       out.neg[id]={}; for(const [k,p] of Object.entries(NEG[id])){ let fail=null; for(let v=0;v<n&&!fail;v++){ const x=T.simulate(p,v); if(!x.ok) fail={v,msg:(x.msg||'').slice(0,140)}; } out.neg[id][k]=fail||{v:-1,msg:''}; } }
     { const st=T.STAGES.find(s=>s.id==='ma05'); T.setStage(st); T.loadStage(st); T.setProgram(BIN); out.misc.pseudo5=T.pseudo(); }
     { const st=T.STAGES.find(s=>s.id==='ma09'); T.setStage(st); T.loadStage(st); T.setProgram(REF.ma09); out.misc.pseudo9=T.pseudo(); }

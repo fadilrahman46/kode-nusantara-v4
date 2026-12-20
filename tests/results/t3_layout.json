@@ -13,15 +13,15 @@
   },
   {
     "id": "X-desktop-1280x720-b",
-    "desc": "Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)",
+    "desc": "Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)",
     "ok": true,
-    "note": "b7: 3/3 kartu terlihat utuh (papan 408px); b8: 3/3 (352px)"
+    "note": "b7: 3/3 kartu terlihat utuh (papan 412px); b8: 3/3 (412px)"
   },
   {
     "id": "X-desktop-1280x720-c",
     "desc": "[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)",
     "ok": null,
-    "note": "21% dari tinggi dunia (bubble 141px; dunia 658px)"
+    "note": "21% dari tinggi dunia (bubble 141px; dunia 662px)"
   },
   {
     "id": "X-desktop-1280x720-d",
@@ -39,7 +39,7 @@
     "id": "X-desktop-1280x720-f",
     "desc": "Area dunia 3D ≥ 200 px tinggi dan ≥ 280 px lebar (cukup untuk membaca adegan)",
     "ok": true,
-    "note": "768×658"
+    "note": "768×662"
   },
   {
     "id": "X-desktop-1280x720-j",
@@ -67,15 +67,15 @@
   },
   {
     "id": "X-chromebook-1366x768-b",
-    "desc": "Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)",
+    "desc": "Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)",
     "ok": true,
-    "note": "b7: 3/3 kartu terlihat utuh (papan 456px); b8: 3/3 (400px)"
+    "note": "b7: 3/3 kartu terlihat utuh (papan 460px); b8: 3/3 (460px)"
   },
   {
     "id": "X-chromebook-1366x768-c",
     "desc": "[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)",
     "ok": null,
-    "note": "20% dari tinggi dunia (bubble 141px; dunia 706px)"
+    "note": "20% dari tinggi dunia (bubble 141px; dunia 710px)"
   },
   {
     "id": "X-chromebook-1366x768-d",
@@ -93,7 +93,7 @@
     "id": "X-chromebook-1366x768-f",
     "desc": "Area dunia 3D ≥ 200 px tinggi dan ≥ 280 px lebar (cukup untuk membaca adegan)",
     "ok": true,
-    "note": "820×706"
+    "note": "820×710"
   },
   {
     "id": "X-chromebook-1366x768-j",
@@ -121,15 +121,15 @@
   },
   {
     "id": "X-hp-portrait-360x740-b",
-    "desc": "Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)",
+    "desc": "Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)",
     "ok": true,
-    "note": "b7: 3/3 kartu terlihat utuh (papan 255px); b8: 3/3 (199px)"
+    "note": "b7: 3/3 kartu terlihat utuh (papan 258px); b8: 3/3 (258px)"
   },
   {
     "id": "X-hp-portrait-360x740-c",
     "desc": "[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)",
     "ok": null,
-    "note": "0% dari tinggi dunia (bubble 156px; dunia 258px)"
+    "note": "0% dari tinggi dunia (bubble 156px; dunia 259px)"
   },
   {
     "id": "X-hp-portrait-360x740-d",
@@ -147,7 +147,7 @@
     "id": "X-hp-portrait-360x740-f",
     "desc": "Area dunia 3D ≥ 200 px tinggi dan ≥ 280 px lebar (cukup untuk membaca adegan)",
     "ok": true,
-    "note": "360×258"
+    "note": "360×259"
   },
   {
     "id": "X-hp-portrait-360x740-j",
@@ -181,15 +181,15 @@
   },
   {
     "id": "X-hp-portrait-390x844-b",
-    "desc": "Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)",
+    "desc": "Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)",
     "ok": true,
-    "note": "b7: 3/3 kartu terlihat utuh (papan 320px); b8: 3/3 (264px)"
+    "note": "b7: 3/3 kartu terlihat utuh (papan 322px); b8: 3/3 (322px)"
   },
   {
     "id": "X-hp-portrait-390x844-c",
     "desc": "[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)",
     "ok": null,
-    "note": "0% dari tinggi dunia (bubble 156px; dunia 297px)"
+    "note": "0% dari tinggi dunia (bubble 156px; dunia 299px)"
   },
   {
     "id": "X-hp-portrait-390x844-d",
@@ -207,7 +207,7 @@
     "id": "X-hp-portrait-390x844-f",
     "desc": "Area dunia 3D ≥ 200 px tinggi dan ≥ 280 px lebar (cukup untuk membaca adegan)",
     "ok": true,
-    "note": "390×297"
+    "note": "390×299"
   },
   {
     "id": "X-hp-portrait-390x844-j",
@@ -241,15 +241,15 @@
   },
   {
     "id": "X-hp-landscape-667x375-b",
-    "desc": "Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)",
+    "desc": "Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)",
     "ok": true,
-    "note": "b7: 3/3 kartu terlihat utuh (papan 205px); b8: 3/3 (205px)"
+    "note": "b7: 3/3 kartu terlihat utuh (papan 219px); b8: 3/3 (219px)"
   },
   {
     "id": "X-hp-landscape-667x375-c",
     "desc": "[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)",
     "ok": null,
-    "note": "43% dari tinggi dunia (bubble 140px; dunia 325px)"
+    "note": "35% dari tinggi dunia (bubble 114px; dunia 325px)"
   },
   {
     "id": "X-hp-landscape-667x375-d",
@@ -261,13 +261,13 @@
     "id": "X-hp-landscape-667x375-e",
     "desc": "Baris tombol kontrol muat ≤ 2 baris dan seluruhnya terlihat di layar",
     "ok": true,
-    "note": "1 baris; dasar kontrol di y=369 dari 375"
+    "note": "1 baris; dasar kontrol di y=371 dari 375"
   },
   {
     "id": "X-hp-landscape-667x375-f",
     "desc": "Area dunia 3D ≥ 200 px tinggi dan ≥ 280 px lebar (cukup untuk membaca adegan)",
     "ok": true,
-    "note": "320×325"
+    "note": "313×325"
   },
   {
     "id": "X-hp-landscape-667x375-j",
@@ -295,15 +295,15 @@
   },
   {
     "id": "X-hp-landscape-844x390-b",
-    "desc": "Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)",
+    "desc": "Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)",
     "ok": true,
-    "note": "b7: 3/3 kartu terlihat utuh (papan 220px); b8: 3/3 (220px)"
+    "note": "b7: 3/3 kartu terlihat utuh (papan 234px); b8: 3/3 (234px)"
   },
   {
     "id": "X-hp-landscape-844x390-c",
     "desc": "[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)",
     "ok": null,
-    "note": "36% dari tinggi dunia (bubble 121px; dunia 340px)"
+    "note": "34% dari tinggi dunia (bubble 115px; dunia 340px)"
   },
   {
     "id": "X-hp-landscape-844x390-d",
@@ -315,13 +315,13 @@
     "id": "X-hp-landscape-844x390-e",
     "desc": "Baris tombol kontrol muat ≤ 2 baris dan seluruhnya terlihat di layar",
     "ok": true,
-    "note": "1 baris; dasar kontrol di y=384 dari 390"
+    "note": "1 baris; dasar kontrol di y=386 dari 390"
   },
   {
     "id": "X-hp-landscape-844x390-f",
     "desc": "Area dunia 3D ≥ 200 px tinggi dan ≥ 280 px lebar (cukup untuk membaca adegan)",
     "ok": true,
-    "note": "405×340"
+    "note": "397×340"
   },
   {
     "id": "X-hp-landscape-844x390-j",
@@ -349,15 +349,15 @@
   },
   {
     "id": "X-tablet-portrait-768x1024-b",
-    "desc": "Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)",
+    "desc": "Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)",
     "ok": true,
-    "note": "b7: 3/3 kartu terlihat utuh (papan 405px); b8: 3/3 (405px)"
+    "note": "b7: 3/3 kartu terlihat utuh (papan 407px); b8: 3/3 (407px)"
   },
   {
     "id": "X-tablet-portrait-768x1024-c",
     "desc": "[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)",
     "ok": null,
-    "note": "0% dari tinggi dunia (bubble 112px; dunia 366px)"
+    "note": "0% dari tinggi dunia (bubble 112px; dunia 367px)"
   },
   {
     "id": "X-tablet-portrait-768x1024-d",
@@ -375,7 +375,7 @@
     "id": "X-tablet-portrait-768x1024-f",
     "desc": "Area dunia 3D ≥ 200 px tinggi dan ≥ 280 px lebar (cukup untuk membaca adegan)",
     "ok": true,
-    "note": "768×366"
+    "note": "768×367"
   },
   {
     "id": "X-tablet-portrait-768x1024-j",

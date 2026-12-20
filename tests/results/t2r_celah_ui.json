@@ -45,13 +45,13 @@
     "id": "mb08-salah-Bit yang bersuara",
     "desc": "MB08: cara salah “Bit yang bersuara” tidak menang lewat tombol ▶ dan memberi pesan",
     "ok": true,
-    "note": "Pelatih: membuat Oyen dari Cetakan Kucing, tetapi Cetakan Kucing belum dibuat. Tidak apa-apa, coba lagi!"
+    "note": "Pelatih: membuat Tom dari Cetakan Kucing, tetapi Cetakan Kucing belum dibuat. Tidak apa-apa, coba lagi!"
   },
   {
     "id": "mb08-salah-hanya cetakan Kuci",
     "desc": "MB08: cara salah “hanya cetakan Kucing” tidak menang lewat tombol ▶ dan memberi pesan",
     "ok": true,
-    "note": "Pelatih: membuat Kwek dari Cetakan Bebek, tetapi Cetakan Bebek belum dibuat. Tidak apa-apa, coba lagi!"
+    "note": "Pelatih: membuat Kwak dari Cetakan Bebek, tetapi Cetakan Bebek belum dibuat. Tidak apa-apa, coba lagi!"
   },
   {
     "id": "mb10-menang",
@@ -81,7 +81,7 @@
     "id": "ex05-salah-pekerja tetap 2",
     "desc": "EX05: cara salah “pekerja tetap 2” tidak menang lewat tombol ▶ dan memberi pesan",
     "ok": true,
-    "note": "Detak 12: antrean penuh (24), 4 tugas hilang. Hanya 2 pekerja aktif."
+    "note": "Detak 6: antrean penuh (24), 4 tugas hilang. Hanya 2 pekerja aktif."
   },
   {
     "id": "ex05-salah-ambang terlalu tin",
@@ -99,7 +99,7 @@
     "id": "ex06-salah-bergilir 3 server",
     "desc": "EX06: cara salah “bergilir 3 server” tidak menang lewat tombol ▶ dan memberi pesan",
     "ok": true,
-    "note": "Detak 6: server 2 melimpah, 6 permintaan hilang. Server yang ada tidak cukup untuk lonjakan."
+    "note": "Detak 6: server 3 melimpah, 6 permintaan hilang. Server yang ada tidak cukup untuk lonjakan."
   },
   {
     "id": "ex06-salah-satu-ke-satu",
@@ -117,7 +117,7 @@
     "id": "ex08-salah-tanpa rak",
     "desc": "EX08: cara salah “tanpa rak” tidak menang lewat tombol ▶ dan memberi pesan",
     "ok": true,
-    "note": "Detak 5: server 3 melimpah, 26 permintaan hilang. Rak menyerap 0 dari 124 permintaan (belum ada rak)."
+    "note": "Detak 5: server 1 melimpah, 33 permintaan hilang. Rak menyerap 0 dari 124 permintaan (belum ada rak)."
   },
   {
     "id": "ex08-salah-tanpa server",

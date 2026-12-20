@@ -1,8 +1,8 @@
-// T7 — Cutscene pembuka + kunci potret (v24).
-// Penjaga otomatisasi (navigator.webdriver) menonaktifkan pembuka dan layar "putar tegak" agar suite lama tidak terganggu;
+// T7 — Cutscene pembuka + kunci lanskap (v27).
+// Penjaga otomatisasi (navigator.webdriver) menonaktifkan pembuka dan layar "putar mendatar" agar suite lama tidak terganggu;
 // uji ini memaksa dengan ?pembuka / ?putar, atau menyamarkan webdriver (noWd) untuk menguji logika sesi yang sebenarnya.
 const L=require('./lib'),fs=require('fs'),path=require('path');
-const DIST=path.resolve(__dirname,'../kode-nusantara-pwa');
+const DIST=path.resolve(__dirname,'../pwa');
 (async()=>{
   const b=await L.launch(); const S=L.suite('t7_pembuka'); const EV=path.join(__dirname,'evidence'); fs.mkdirSync(EV,{recursive:true});
   const hid=(p,s)=>p.evaluate(x=>{ const e=document.querySelector(x); return !e||e.hidden; },s);
@@ -33,14 +33,14 @@ const DIST=path.resolve(__dirname,'../kode-nusantara-pwa');
     const t0=Date.now();
     await S.t('B1','?pembuka: overlay tampil, adegan 1, teks sinopsis pertama, tombol "Lewati" terfokus',async()=>{ const r=await p.evaluate(()=>({vis:!document.querySelector('#ovBuka').hidden,beat:document.querySelector('#ovBuka').dataset.beat,cap:document.querySelector('#bkCap').textContent,foc:document.activeElement&&document.activeElement.id,inert:document.querySelector('#app').inert}));
       await p.screenshot({path:path.join(EV,'pembuka_1_390.png')}); return {ok:r.vis&&r.beat==='1'&&/pulau-pulau kecil/.test(r.cap)&&r.foc==='bkSkip'&&r.inert,note:JSON.stringify(r)}; });
-    await S.t('B2','Adegan 1: semua lampu menyala dan langit senja terlihat (lapisan senja opacity 1, bintang 0)',async()=>{ const f=await lampFill(p); const o=await p.evaluate(()=>({d:getComputedStyle(document.querySelector('.bk-dusk')).opacity,s:getComputedStyle(document.querySelector('.bk-stars')).opacity})); return {ok:f.length===3&&f.every(x=>x==='rgb(255, 194, 60)')&&o.d==='1'&&o.s==='0',note:JSON.stringify(o)}; });
+    await S.t('B2','Adegan 1: semua lampu menyala dan langit senja terlihat (lapisan senja opacity 1, bintang 0)',async()=>{ const f=await lampFill(p); const o=await p.evaluate(()=>({d:getComputedStyle(document.querySelector('.bk-dusk')).opacity,s:getComputedStyle(document.querySelector('.bk-stars')).opacity})); return {ok:f.length===4&&f.every(x=>x==='rgb(255, 194, 60)')&&o.d==='1'&&o.s==='0',note:JSON.stringify({n:f.length,...o})}; });
     await p.waitForFunction('document.querySelector("#ovBuka").dataset.beat==="2"',{timeout:6000}); await L.sleep(2600);
     await S.t('B3','Adegan 2 (malam): senja memudar, bintang muncul, lampu padam satu per satu (abu-abu)',async()=>{ const f=await lampFill(p); const o=await p.evaluate(()=>({d:getComputedStyle(document.querySelector('.bk-dusk')).opacity,s:getComputedStyle(document.querySelector('.bk-stars')).opacity,c:document.querySelector('#bkCap').textContent}));
       await p.screenshot({path:path.join(EV,'pembuka_2_390.png')}); return {ok:f.every(x=>x==='rgb(89, 99, 111)')&&o.d==='0'&&o.s==='1'&&/lampu padam/.test(o.c),note:JSON.stringify({f,o})}; });
     await p.waitForFunction('document.querySelector("#ovBuka").dataset.beat==="3"',{timeout:6000}); await L.sleep(1300);
     await S.t('B4','Adegan 3: Si Teka muncul (opacity 1) dengan dialognya; lampu masih padam',async()=>{ const o=await p.evaluate(()=>({o:getComputedStyle(document.querySelector('.bk-owl')).opacity,c:document.querySelector('#bkCap').textContent})); const f=await lampFill(p);
       await p.screenshot({path:path.join(EV,'pembuka_3_390.png')}); return {ok:o.o==='1'&&/Si Teka/.test(o.c)&&f.every(x=>x==='rgb(89, 99, 111)'),note:JSON.stringify(o)}; });
-    await p.waitForFunction('document.querySelector("#ovBuka").dataset.beat==="4"',{timeout:6000}); await L.sleep(2400);
+    await p.waitForFunction('document.querySelector("#ovBuka").dataset.beat==="4"',{timeout:6000}); await L.sleep(2600);
     await S.t('B5','Adegan 4: judul "Kode Nusantara" tampil, Si Teka hilang, lampu menyala kembali, tombol berubah "Mulai"',async()=>{ const o=await p.evaluate(()=>({t:getComputedStyle(document.querySelector('.bk-title')).opacity,o:getComputedStyle(document.querySelector('.bk-owl')).opacity,btn:document.querySelector('#bkSkip').textContent})); const f=await lampFill(p);
       await p.screenshot({path:path.join(EV,'pembuka_4_390.png')}); return {ok:o.t==='1'&&o.o==='0'&&/Mulai/.test(o.btn)&&f.every(x=>x==='rgb(255, 194, 60)'),note:JSON.stringify({o,f})}; });
     await p.waitForFunction('document.querySelector("#ovBuka").hidden',{timeout:8000});
@@ -52,9 +52,9 @@ const DIST=path.resolve(__dirname,'../kode-nusantara-pwa');
   // ---- C. lewati, Escape, putar ulang, fokus
   { const {ctx,page:p,errors,go}=await open({touch:true}); await go('/?pembuka'); await L.sleep(300);
     await S.t('C1','Tombol Lewati menutup pembuka di adegan 1 (≤ 0,8 dtk) dan mengembalikan #app',async()=>{ await p.click('#bkSkip'); await L.sleep(800); return {ok:await hid(p,'#ovBuka')&&!(await p.evaluate(()=>document.querySelector('#app').inert))}; });
-    await S.t('C2','Menu → "Putar pembuka sekarang" memutar ulang; Escape menutupnya dan TIDAK membuka/menutup menu game',async()=>{ await p.click('#btnMenu'); await L.sleep(120); await p.click('#bkReplay'); await L.sleep(300); const on=!(await hid(p,'#ovBuka')); const menuHid=await hid(p,'#ovMenu'); await p.keyboard.press('Escape'); await L.sleep(700);
+    await S.t('C2','Menu → "Putar pembuka sekarang" memutar ulang; Escape menutupnya dan TIDAK membuka/menutup menu game',async()=>{ await L.openMenuTab(p,'__set__'); await p.click('#bkReplay'); await L.sleep(300); const on=!(await hid(p,'#ovBuka')); const menuHid=await hid(p,'#ovMenu'); await p.keyboard.press('Escape'); await L.sleep(700);
       return {ok:on&&menuHid&&await hid(p,'#ovBuka'),note:`tampil=${on} menuTertutup=${menuHid}`}; });
-    await S.t('C3','Putar ulang dua kali berturut-turut tidak menumpuk pewaktu (tidak lompat adegan)',async()=>{ await p.click('#btnMenu'); await L.sleep(120); await p.click('#bkReplay'); await L.sleep(300); await p.evaluate(()=>window.KN.putarPembuka()); await L.sleep(3600); const bt=await beat(p); await p.click('#bkSkip'); await L.sleep(700); return {ok:bt==='2',note:`adegan setelah 3,9 dtk = ${bt} (harus 2)`}; });
+    await S.t('C3','Putar ulang dua kali berturut-turut tidak menumpuk pewaktu (tidak lompat adegan)',async()=>{ await L.openMenuTab(p,'__set__'); await p.click('#bkReplay'); await L.sleep(300); await p.evaluate(()=>window.KN.putarPembuka()); await L.sleep(3600); const bt=await beat(p); await p.click('#bkSkip'); await L.sleep(700); return {ok:bt==='2',note:`adegan setelah 3,9 dtk = ${bt} (harus 2)`}; });
     await S.t('C4','Tidak ada galat konsol',()=>({ok:errors.length===0,note:errors.join('|')})); await ctx.close(); }
 
   // ---- D. logika sesi nyata (webdriver disamarkan)
@@ -72,8 +72,8 @@ const DIST=path.resolve(__dirname,'../kode-nusantara-pwa');
     await c.page.click('#bkSkip'); await L.sleep(700);
     // matikan lewat menu: perlu masuk dulu → pakai tamu
     await c.page.goto(await base('/?tamu'),{waitUntil:'load'}); await L.sleep(400);
-    await c.page.click('#btnMenu'); await L.sleep(120);
-    await S.t('D6','Kotak centang menu "Putar cutscene pembuka" tercentang secara bawaan',async()=>({ok:await c.page.evaluate(()=>document.querySelector('#optBuka').checked)}));
+    await L.openMenuTab(c.page,'__set__');
+    await S.t('D6','Kotak centang menu "Putar pembuka saat aplikasi dibuka" tercentang secara bawaan',async()=>({ok:await c.page.evaluate(()=>document.querySelector('#optBuka').checked)}));
     await c.page.click('#optBuka'); await L.sleep(100);
     await S.t('D7','Dimatikan di menu → tersimpan (kn_buka_off=1)',async()=>({ok:await c.page.evaluate(()=>localStorage.getItem('kn_buka_off')==='1')}));
     await c.ctx.close();
@@ -89,38 +89,38 @@ const DIST=path.resolve(__dirname,'../kode-nusantara-pwa');
     await f.ctx.close(); }
 
   // ---- E. tata letak pembuka di beberapa layar
-  for(const [w,h,tc,nm] of [[390,844,true,'HP 390×844'],[360,640,true,'HP kecil 360×640'],[320,568,true,'HP sangat kecil 320×568'],[768,1024,true,'tablet potret 768×1024'],[1280,720,false,'desktop 1280×720']]){
+  for(const [w,h,tc,nm] of [[844,390,true,'HP lanskap 844×390'],[667,375,true,'HP lanskap 667×375'],[568,320,true,'HP lanskap kecil 568×320'],[768,1024,true,'tablet 768×1024'],[1280,720,false,'desktop 1280×720']]){
     const {ctx,page:p,errors,go}=await open({w,h,touch:tc}); await go('/?pembuka');
     await p.waitForFunction('document.querySelector("#ovBuka").dataset.beat==="4"',{timeout:14000}); await L.sleep(2200);
-    await S.t('E-'+w+'x'+h,`${nm}: judul, teks, dan tombol berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px`,async()=>{
-      const r=await p.evaluate(()=>{ const R=s=>{ const r=document.querySelector(s).getBoundingClientRect(); return {x:r.x,y:r.y,r:r.right,b:r.bottom,w:r.width,h:r.height}; }; const vw=innerWidth,vh=innerHeight; return {vw,vh,t:R('.bk-title b'),c:R('.bk-cap'),s:R('#bkSkip'),sw:document.documentElement.scrollWidth,bw:document.body.scrollWidth,tf:parseFloat(getComputedStyle(document.querySelector('.bk-title b')).fontSize),cf:parseFloat(getComputedStyle(document.querySelector('.bk-cap')).fontSize)}; });
+    await S.t('E-'+w+'x'+h,`${nm}: judul, teks, tombol Jeda dan Lewati berada di dalam layar; tidak ada gulir mendatar; tombol ≥ 44 px`,async()=>{
+      const r=await p.evaluate(()=>{ const R=s=>{ const r=document.querySelector(s).getBoundingClientRect(); return {x:r.x,y:r.y,r:r.right,b:r.bottom,w:r.width,h:r.height}; }; const vw=innerWidth,vh=innerHeight; return {vw,vh,t:R('.bk-title b'),c:R('.bk-cap'),s:R('#bkSkip'),p:R('#bkPause'),sw:document.documentElement.scrollWidth,bw:document.body.scrollWidth,tf:parseFloat(getComputedStyle(document.querySelector('.bk-title b')).fontSize),cf:parseFloat(getComputedStyle(document.querySelector('.bk-cap')).fontSize)}; });
       await p.screenshot({path:path.join(EV,`pembuka_layout_${w}x${h}.png`)});
       const inside=x=>x.x>=-1&&x.r<=r.vw+1&&x.y>=-1&&x.b<=r.vh+1;
-      return {ok:inside(r.t)&&inside(r.c)&&inside(r.s)&&r.sw<=r.vw+1&&r.s.h>=44&&r.s.w>=44&&r.cf>=16,note:`judul ${Math.round(r.tf)}px, teks ${Math.round(r.cf)}px, tombol ${Math.round(r.s.w)}×${Math.round(r.s.h)}`}; });
+      return {ok:inside(r.t)&&inside(r.c)&&inside(r.s)&&inside(r.p)&&r.sw<=r.vw+1&&r.s.h>=44&&r.s.w>=44&&r.p.h>=44&&r.p.w>=44&&r.cf>=16,note:`judul ${Math.round(r.tf)}px, teks ${Math.round(r.cf)}px, lewati ${Math.round(r.s.w)}×${Math.round(r.s.h)}, jeda ${Math.round(r.p.w)}×${Math.round(r.p.h)}`}; });
     await S.t('E2-'+w+'x'+h,`${nm}: tidak ada galat konsol`,()=>({ok:errors.length===0,note:errors.join('|')})); await ctx.close(); }
 
-  // ---- F. kunci potret
+  // ---- F. kunci lanskap
   const man=JSON.parse(fs.readFileSync(path.join(DIST,'manifest.webmanifest'),'utf8'));
-  await S.t('F1','Manifest PWA: orientation = "portrait"',()=>({ok:man.orientation==='portrait',note:man.orientation}));
+  await S.t('F1','Manifest PWA: orientation = "landscape"',()=>({ok:man.orientation==='landscape',note:man.orientation}));
   const andr=path.resolve(process.env.ANDROID_MANIFEST||path.join(__dirname,'../android/android/app/src/main/AndroidManifest.xml'));
-  if(fs.existsSync(andr)) await S.t('F2','AndroidManifest MainActivity: android:screenOrientation="portrait"',()=>({ok:/android:screenOrientation="portrait"/.test(fs.readFileSync(andr,'utf8'))}));
+  if(fs.existsSync(andr)) await S.t('F2','AndroidManifest MainActivity: sensorLandscape dan tanpa izin INTERNET',()=>{ const xml=fs.readFileSync(andr,'utf8'); return {ok:/android:screenOrientation="sensorLandscape"/.test(xml)&&!/android\.permission\.INTERNET/.test(xml)}; });
   else S.info('F2','AndroidManifest screenOrientation',`tidak diperiksa di sini (berkas tidak ditemukan: ${andr}); periksa dengan ANDROID_MANIFEST=…`);
-  { const {ctx,page:p,errors,go}=await open({w:390,h:844,touch:true,pre:()=>{ window.__lock=[]; try{ screen.orientation.lock=function(m){ window.__lock.push(m); return Promise.resolve(); }; }catch(e){} }});
+  { const {ctx,page:p,errors,go}=await open({w:844,h:390,touch:true,pre:()=>{ window.__lock=[]; try{ screen.orientation.lock=function(m){ window.__lock.push(m); return Promise.resolve(); }; }catch(e){} }});
     await go('/?putar'); await L.sleep(300);
-    await S.t('F3','HP tegak: layar "Putar ponselmu tegak" tersembunyi; screen.orientation.lock("portrait") dipanggil',async()=>({ok:await hid(p,'#ovPutar')&&JSON.stringify(await p.evaluate(()=>window.__lock))==='["portrait"]',note:await p.evaluate(()=>JSON.stringify(window.__lock))}));
-    await p.setViewport({width:844,height:390,deviceScaleFactor:1,isMobile:true,hasTouch:true}); await L.sleep(500);
-    await S.t('F4','HP diputar mendatar (844×390, tanpa muat ulang): layar "Putar ponselmu tegak" menutupi game',async()=>{ const r=await p.evaluate(()=>{ const e=document.querySelector('#ovPutar'); const b=e.getBoundingClientRect(); return {vis:!e.hidden,cover:b.width>=innerWidth-1&&b.height>=innerHeight-1,z:getComputedStyle(e).zIndex,top:document.elementFromPoint(innerWidth/2,innerHeight/2).closest('#ovPutar')!==null}; });
-      await p.screenshot({path:path.join(EV,'putar_844x390.png')}); return {ok:r.vis&&r.cover&&r.top,note:JSON.stringify(r)}; });
+    await S.t('F3','HP mendatar: layar "Putar ponselmu mendatar" tersembunyi; screen.orientation.lock("landscape") dipanggil',async()=>({ok:await hid(p,'#ovPutar')&&JSON.stringify(await p.evaluate(()=>window.__lock))==='["landscape"]',note:await p.evaluate(()=>JSON.stringify(window.__lock))}));
     await p.setViewport({width:390,height:844,deviceScaleFactor:1,isMobile:true,hasTouch:true}); await L.sleep(500);
-    await S.t('F5','Diputar kembali tegak: layar tertutup otomatis dan game bisa dipakai (tombol Jalankan dapat diklik)',async()=>{ const hh=await hid(p,'#ovPutar'); const el=await p.evaluate(()=>{ const b=document.querySelector('#btnRun').getBoundingClientRect(); const t=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2); return t&&(t.id==='btnRun'||!!t.closest('#btnRun')); }); return {ok:hh&&el,note:`tersembunyi=${hh} tombolTerjangkau=${el}`}; });
+    await S.t('F4','HP diputar tegak (390×844, tanpa muat ulang): layar "Putar ponselmu mendatar" menutupi game',async()=>{ const r=await p.evaluate(()=>{ const e=document.querySelector('#ovPutar'); const b=e.getBoundingClientRect(); return {vis:!e.hidden,cover:b.width>=innerWidth-1&&b.height>=innerHeight-1,z:getComputedStyle(e).zIndex,top:document.elementFromPoint(innerWidth/2,innerHeight/2).closest('#ovPutar')!==null}; });
+      await p.screenshot({path:path.join(EV,'putar_390x844.png')}); return {ok:r.vis&&r.cover&&r.top,note:JSON.stringify(r)}; });
+    await p.setViewport({width:844,height:390,deviceScaleFactor:1,isMobile:true,hasTouch:true}); await L.sleep(500);
+    await S.t('F5','Diputar kembali mendatar: layar tertutup otomatis dan game bisa dipakai (tombol Jalankan dapat diklik)',async()=>{ const hh=await hid(p,'#ovPutar'); const el=await p.evaluate(()=>{ const b=document.querySelector('#btnRun').getBoundingClientRect(); const t=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2); return t&&(t.id==='btnRun'||!!t.closest('#btnRun')); }); return {ok:hh&&el,note:`tersembunyi=${hh} tombolTerjangkau=${el}`}; });
     await S.t('F6','Tidak ada galat konsol pada alur putar',()=>({ok:errors.length===0,note:errors.join('|')})); await ctx.close(); }
   { const {ctx,page:p,go}=await open({w:1280,h:720,pre:()=>{ window.__lock=[]; try{ screen.orientation.lock=function(m){ window.__lock.push(m); return Promise.resolve(); }; }catch(e){} }});
     await go('/?putar'); await L.sleep(300);
-    await S.t('F7','Desktop 1280×720 (mendatar, penunjuk halus): TIDAK dikunci dan layar putar tidak tampil; lock() tidak dipanggil',async()=>({ok:await hid(p,'#ovPutar')&&(await p.evaluate(()=>window.__lock.length))===0})); await ctx.close(); }
-  { const {ctx,page:p,go}=await open({w:1024,h:768,touch:true}); await go('/?putar'); await L.sleep(300);
-    await S.t('F8','Tablet mendatar 1024×768 (sisi pendek ≥ 600): tidak diblokir layar putar (game tetap bisa dimainkan mendatar)',async()=>({ok:await hid(p,'#ovPutar')})); await ctx.close(); }
-  { const {ctx,page:p,go}=await open({w:844,h:390,touch:true}); await go('/'); await L.sleep(300);
-    await S.t('F9','Otomatisasi tanpa ?putar: penjaga tidak aktif walau HP mendatar (suite tata letak 667×375 dan 844×390 tetap valid)',async()=>({ok:await hid(p,'#ovPutar')})); await ctx.close(); }
+    await S.t('F7','Desktop 1280×720 (penunjuk halus): TIDAK dikunci dan layar putar tidak tampil; lock() tidak dipanggil',async()=>({ok:await hid(p,'#ovPutar')&&(await p.evaluate(()=>window.__lock.length))===0})); await ctx.close(); }
+  { const {ctx,page:p,go}=await open({w:768,h:1024,touch:true}); await go('/?putar'); await L.sleep(300);
+    await S.t('F8','Tablet tegak 768×1024 (sisi pendek ≥ 640): tidak diblokir layar putar (game tetap bisa dimainkan)',async()=>({ok:await hid(p,'#ovPutar')})); await ctx.close(); }
+  { const {ctx,page:p,go}=await open({w:390,h:844,touch:true}); await go('/'); await L.sleep(300);
+    await S.t('F9','Otomatisasi tanpa ?putar: penjaga tidak aktif walau HP tegak (suite tata letak 360×740 tetap valid)',async()=>({ok:await hid(p,'#ovPutar')})); await ctx.close(); }
 
   await b.close(); S.save(); process.exit(0);
 })();

@@ -30,11 +30,11 @@ const L=require('./lib');
     for(const id of Object.keys(REF)){
       const st=T.STAGES.find(s=>s.id===id); T.setStage(st); const n=st.variants.length;
       const run=(prog)=>{ const res=[]; for(let i=0;i<n;i++){ T.setSeed(i); const r=T.simulate(prog,i); res.push({ok:r.ok,msg:r.msg||'',label:st.variants[i].label}); } return res; };
-      out.ref[id]={n,limit:st.limit,len:cnt(REF[id]),res:run(REF[id]),pal:['easy','medium','hard'].every(d=>REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette[d].includes(c.type)))};
+      out.ref[id]={n,limit:st.limit,len:cnt(REF[id]),res:run(REF[id]),pal:REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette.includes(c.type))};
       out.neg[id]={}; for(const [k,p] of Object.entries(NEG[id])) out.neg[id][k]=run(p).map(x=>x.ok);
       if(ALT[id]) for(const [k,p] of Object.entries(ALT[id])) if(p) out.ref[id+' (alternatif: '+k+')']={n,limit:st.limit,len:cnt(p),res:run(p),pal:true};
       // BFS tanpa wadah (hanya kartu datar dari palet Hard, tanpa ulangi/selama; jika diisi koin→ambil)
-      const atoms=[]; for(const t of st.palette.hard){ if(t==='ulangi'||t==='selama') continue; if(t==='jika'){ atoms.push(JK('ambil')); atoms.push(JK('ambil','maju')); } else atoms.push({type:t}); }
+      const atoms=[]; for(const t of st.palette){ if(t==='ulangi'||t==='selama') continue; if(t==='jika'){ atoms.push(JK('ambil')); atoms.push(JK('ambil','maju')); } else atoms.push({type:t}); }
       const mk=()=>{ const ws=[]; for(let i=0;i<n;i++){ T.setSeed(i); ws.push(T.freshWorld()); } return ws; };
       let layer=new Map(); const w0=mk(); layer.set(JSON.stringify(w0.map(keyOf)),w0); let found=null, explored=0;
       for(let k=1;k<=st.limit&&!found;k++){ const nxt=new Map();

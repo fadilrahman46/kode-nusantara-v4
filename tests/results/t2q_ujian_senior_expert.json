@@ -57,7 +57,7 @@
     "id": "Q10",
     "desc": "“Hapus progres” menghapus hasil Ujian Senior dan Ujian Expert; SE01 dan EX01 terkunci lagi",
     "ok": true,
-    "note": "{\"raw\":\"{\\\"t1\\\":null}\"} | se01=true ex01=true sembunyi=true,true"
+    "note": "{\"t2\":null,\"t3\":null,\"raw\":\"{\\\"t1\\\":null,\\\"t2\\\":null,\\\"t3\\\":null}\"} | se01=true ex01=true sembunyi=true,true"
   },
   {
     "id": "Q11",
@@ -81,7 +81,7 @@
     "id": "Q14",
     "desc": "Papan ketik di Ujian Senior: panah memilih pilihan berikutnya, Lanjut aktif setelah memilih; kode soal (jika ada) tampil sebagai blok berlabel",
     "ok": true,
-    "note": "{\"checked\":\"false,true,false,false,false\",\"dis\":false,\"live\":\"Soal 1 dari 10\",\"radios\":5} blok kode=6"
+    "note": "{\"checked\":\"false,true,false,false,false\",\"dis\":false,\"live\":\"Soal 1 dari 10\",\"radios\":5} blok kode=5"
   },
   {
     "id": "E1",
@@ -97,9 +97,9 @@
   },
   {
     "id": "E3",
-    "desc": "Semua 6 varian × 3 bentuk (Mudah, Sedang, Sulit) bisa dijawab benar lewat UI: bonus tercatat, gerbang terbuka",
+    "desc": "Semua 6 varian Gerbang Detak/Antrean bisa dijawab benar lewat UI: bonus tercatat, gerbang terbuka",
     "ok": true,
-    "note": "g_ex03/0/easy:true g_ex03/0/medium:true g_ex03/0/hard:true g_ex03/1/easy:true g_ex03/1/medium:true g_ex03/1/hard:true g_ex03/2/easy:true g_ex03/2/medium:true g_ex03/2/hard:true g_ex06/0/easy:true g_ex06/0/medium:true g_ex06/0/hard:true g_ex06/1/easy:true g_ex06/1/medium:true g_ex06/1/hard:true g_ex06/2/easy:true g_ex06/2/medium:true g_ex06/2/hard:true"
+    "note": "g_ex03/0:true g_ex03/1:true g_ex03/2:true g_ex06/0:true g_ex06/1:true g_ex06/2:true"
   },
   {
     "id": "E4",

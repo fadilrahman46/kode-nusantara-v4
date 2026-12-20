@@ -1,15 +1,15 @@
 [
   {
     "id": "L01",
-    "desc": "p0: tepat 1 solusi terpendek (4 × Maju) di semua tingkat",
+    "desc": "p0: tepat 1 solusi terpendek (4 × Maju)",
     "ok": true,
     "note": ""
   },
   {
     "id": "L02",
-    "desc": "b7: ada solusi 3 kartu di semua tingkat",
+    "desc": "b7: ada solusi 3 kartu",
     "ok": true,
-    "note": "easy=6, medium=6, hard=6"
+    "note": "6"
   },
   {
     "id": "L03",
@@ -19,15 +19,15 @@
   },
   {
     "id": "L04",
-    "desc": "b8: ada solusi di semua tingkat dan tidak ada yang < 3 kartu",
+    "desc": "b8: ada solusi 3 kartu dan tidak ada yang < 3 kartu",
     "ok": true,
-    "note": "easy: 3 kartu=5, 4 kartu=undefined | medium: 3 kartu=5, 4 kartu=undefined | hard: 3 kartu=5, 4 kartu=undefined"
+    "note": "3 kartu=5, 4 kartu=undefined"
   },
   {
     "id": "L05",
-    "desc": "Kartu pengecoh tidak mengubah himpunan solusi TERPENDEK (b7: 6, b8: 5) — tingkat kesulitan = pengecoh saja",
+    "desc": "Setiap stage memiliki palet larik tunggal yang valid",
     "ok": true,
-    "note": "solusi 3 kartu identik di ketiga tingkat; hanya solusi alternatif yang lebih panjang bertambah"
+    "note": "p0:1, b6:2, b7:1, b8:2"
   },
   {
     "id": "L10",
@@ -37,9 +37,9 @@
   },
   {
     "id": "L11",
-    "desc": "b6 (B08): solusi terpendek = 6 kartu (Isi 3/4/5 + 5 × Maju) di semua tingkat; tidak ada solusi < 6",
+    "desc": "b6 (B08): solusi terpendek = 6 kartu (Isi 3/4/5 + 5 × Maju); tidak ada solusi < 6",
     "ok": true,
-    "note": "easy=3, medium=3, hard=3"
+    "note": "3"
   },
   {
     "id": "L12",
@@ -57,7 +57,7 @@
     "id": "L06",
     "desc": "Interpreter: 0 exception dalam fuzzing",
     "ok": true,
-    "note": "111319 eksekusi kartu; "
+    "note": "38899 eksekusi kartu; "
   },
   {
     "id": "L07",

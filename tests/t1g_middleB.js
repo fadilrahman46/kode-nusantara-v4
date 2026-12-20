@@ -19,7 +19,7 @@ const L=require('./lib');
     const cnt=p=>p.filter(c=>c.type!=='akhir').length;
     for(const id of Object.keys(REF)){ const st=T.STAGES.find(s=>s.id===id); T.setStage(st); const n=st.variants.length;
       const per=[]; for(let v=0;v<n;v++){ const r=T.simulate(REF[id],v); per.push(r.ok?'ok':`v${v}: ${r.msg}`); }
-      out.ref[id]={ok:per.every(x=>x==='ok'),msg:per.filter(x=>x!=='ok').join(' | '),len:cnt(REF[id]),limit:st.limit,n,pal:['easy','medium','hard'].every(d=>REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette[d].includes(c.type)))};
+      out.ref[id]={ok:per.every(x=>x==='ok'),msg:per.filter(x=>x!=='ok').join(' | '),len:cnt(REF[id]),limit:st.limit,n,pal:REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette.includes(c.type))};
       out.neg[id]={}; for(const [k,p] of Object.entries(NEG[id])){ let fail=null; for(let v=0;v<n&&!fail;v++){ const x=T.simulate(p,v); if(!x.ok) fail={v,msg:(x.msg||'').slice(0,150)}; } out.neg[id][k]=fail||{v:-1,msg:''}; out.neg[id][k].len=cnt(p); out.neg[id][k].limit=st.limit; } }
     { const st=T.STAGES.find(s=>s.id==='mb02'); T.setStage(st); T.loadStage(st); T.setProgram(REF.mb02); out.misc.pseudo=T.pseudo(); }
     { const st=T.STAGES.find(s=>s.id==='mb01'); T.setStage(st); const w=T.freshWorld(); for(const s of T.interpret(REF.mb01.slice(0,4),()=>w)) T.execStep(w,s); out.misc.copies=w.objek.map(o=>o.nama+':'+o.attrs.warna).join(','); }

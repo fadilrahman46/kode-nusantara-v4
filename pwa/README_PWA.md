@@ -1,11 +1,12 @@
-# Kode Nusantara — PWA (v23)
+# Kode Nusantara: PWA (v27)
 
-Isi folder ini adalah game yang sama dengan v22 ditambah lapisan PWA. Tidak ada kode permainan yang berubah.
+Isi folder ini adalah sumber utama game Kode Nusantara beserta lapisan PWA dan font lokal.
 
 | Berkas | Fungsi |
 |---|---|
-| `index.html` | Game (satu berkas, Three.js sudah tertanam) + blok `kn-pwa` (tombol pasang, pendaftaran service worker, pemberitahuan versi baru) |
-| `manifest.webmanifest` | Nama, warna, ikon, mode `standalone` |
+| `index.html` | Game utama (Three.js tertanam) + blok `kn-pwa` (tombol pasang, pendaftaran service worker, pemberitahuan versi baru) |
+| `fonts/baloo2-latin.woff2` | Font Baloo 2 lokal (WOFF2 variabel, bekerja penuh tanpa internet) |
+| `manifest.webmanifest` | Nama, warna, ikon, mode `fullscreen`, orientasi `landscape` |
 | `sw.js` | Service worker: cache untuk luring dan alur pembaruan |
 | `icons/` | 192 dan 512 (any), 192 dan 512 (maskable), apple-touch 180, favicon 32 |
 | `_headers` | Aturan cache untuk Netlify / Cloudflare Pages |
@@ -37,7 +38,7 @@ Situs ini statis (tanpa build). `vercel.json` di folder ini hanya mengatur heade
 
 - **Chrome / Edge Android dan desktop**: buka menu game (tombol Menu); muncul tombol **Pasang aplikasi**. Bisa juga lewat menu browser.
 - **iPhone / iPad (Safari)**: Safari tidak punya prompt pasang. Menu game menampilkan petunjuk: Bagikan, lalu Tambah ke Layar Utama.
-- Setelah terpasang, game terbuka tanpa bilah alamat dan tetap bisa dimainkan tanpa internet. Satu-satunya yang butuh internet adalah font Baloo 2 pada kunjungan pertama; service worker dirancang menyimpannya, tetapi ini belum teruji (akses font diblokir di lingkungan uji saya). Tanpa font itu game tetap berjalan dengan font cadangan.
+- Setelah terpasang, game terbuka dalam layar penuh dan bisa dimainkan 100% tanpa internet. Font Baloo 2 sudah disematkan secara lokal di `fonts/baloo2-latin.woff2` dan masuk ke cache inti service worker, sehingga tidak ada permintaan ke CDN pihak ketiga.
 
 ## 3. Cara merilis versi baru
 
@@ -51,9 +52,9 @@ Pemain yang sedang online mendapat tombol **Versi baru tersedia, muat ulang** di
 
 Blok `kn-pwa` tidak mendaftarkan service worker saat: `navigator.webdriver` bernilai true (uji otomatis), di dalam Capacitor / WebView Android (APK), dibuka sebagai `file://`, atau bukan konteks aman. Alasannya supaya 1.600+ kasus uji regresi tetap memeriksa halaman apa adanya, dan supaya APK tidak punya dua lapis cache.
 
-## 4b. Orientasi potret (v24)
+## 4b. Orientasi lanskap (v26+)
 
-Manifest mengunci `portrait` pada PWA terpasang di Android; APK dikunci lewat `AndroidManifest.xml`. Kunci ini berlaku untuk semua perangkat Android, termasuk tablet. Di peramban HP (bukan terpasang) kunci tidak mungkin; game menampilkan layar "Putar ponselmu tegak" bila HP mendatar. iOS tidak mendukung kunci orientasi. Desktop dan tablet mendatar tidak diblokir.
+Manifest mengunci `landscape` dan `display: "fullscreen"` pada PWA terpasang di Android; APK dikunci lewat `AndroidManifest.xml` (`sensorLandscape`). Di peramban HP yang sedang berada pada posisi potret, game menampilkan layar "Putar ponselmu mendatar". Desktop dan tablet tidak diblokir.
 
 ## 5. Batasan yang perlu Anda ketahui
 

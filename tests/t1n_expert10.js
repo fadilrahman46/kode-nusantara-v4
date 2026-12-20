@@ -3,8 +3,8 @@ const L=require('./lib'); const fs=require('fs'); const path=require('path');
 const X=require('./expert_model/expert_sim.js');
 (async()=>{
   const S=L.suite('t1n_expert10');
-  const html=fs.readFileSync(process.env.TARGET||path.resolve(__dirname,'../kode-nusantara-prototipe.html'),'utf8');
-  const src=fs.readFileSync(path.resolve(__dirname,'expert_model/expert_sim.js'),'utf8').replace(/\s*if\(typeof module[^\n]*\n?$/,'').trim();
+  const html=fs.readFileSync(process.env.TARGET||path.resolve(__dirname,'../pwa/index.html'),'utf8').replace(/\r\n/g,'\n');
+  const src=fs.readFileSync(path.resolve(__dirname,'expert_model/expert_sim.js'),'utf8').replace(/\r\n/g,'\n').replace(/^\/\*[\s\S]*?\*\/\s*/,'').replace(/\s*if\(typeof module[^\n]*\n?$/,'').trim();
   await S.t('M1','Model Node (tests/expert_model/expert_sim.js) identik dengan model yang tertanam di halaman',async()=>({ok:html.includes(src),note:html.includes(src)?'identik':'BERBEDA'}));
   const chains=[]; for(const o of [[],['coba'],['cadangan'],['coba','cadangan'],['cadangan','coba']]) for(const n of (o.includes('coba')?[1,2,3]:[0])) for(const j of (o.includes('coba')?[1,2]:[1])) for(const k of [0,2,3,4]) chains.push({chain:o,n,jeda:j,k});
   const raks=[null]; for(const pol of ['fifo','lru','lfu']) for(let size=1;size<=4;size++) raks.push({pol,size});

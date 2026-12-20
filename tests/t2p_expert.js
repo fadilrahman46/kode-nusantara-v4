@@ -10,7 +10,7 @@ const L=require('./lib');
   const setP=(p,prog)=>p.evaluate(pr=>window.__t.setProgram(pr.map((c,i)=>({id:'q'+i,...c}))),prog);
   const view=p=>p.evaluate(()=>{ const e=document.querySelector('#sysView'); return {vis:getComputedStyle(e).display!=='none',rows:e.querySelectorAll('tbody tr').length,btns:[...e.querySelectorAll('[data-tick]')].map(x=>x.dataset.tick),txt:e.textContent.replace(/\s+/g,' ').trim(),live:(document.querySelector('#sysLive')||{}).textContent||''}; });
   await S.t('X1','Menu: tiga tahap EX tersedia dan berlabel “Pabrik Otomasi”; palet hanya kartu Aturan',()=>W(async p=>{
-    const r=await p.evaluate(()=>{ const T=window.__t; return ['ex01','ex02','ex03'].map(id=>{ const s=T.STAGES.find(x=>x.id===id); return s&&s.code+'|'+s.palette.easy.join(); }); });
+    const r=await p.evaluate(()=>{ const T=window.__t; return ['ex01','ex02','ex03'].map(id=>{ const s=T.STAGES.find(x=>x.id===id); return s&&s.code+'|'+s.palette.join(); }); });
     return {ok:r.every(x=>x&&/Pabrik Otomasi\|aturan$/.test(x)),note:r.join(' ; ')}; }));
   await S.t('X2','EX01: papan kosong → Jalankan → kalah dengan pesan; dasbor menampilkan tabel detak',()=>W(async p=>{
     await load(p,'ex01'); await setP(p,[A('pesananMasuk','kirim')]); await L.runAndWait(p); await L.sleep(1500); const v=await view(p); const bb=await L.bubble(p);

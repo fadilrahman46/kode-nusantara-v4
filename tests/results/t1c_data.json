@@ -228,7 +228,7 @@
   "flat": {
     "j01": {
       "found": null,
-      "explored": 8
+      "explored": 2
     },
     "j02": {
       "found": null,
@@ -236,19 +236,19 @@
     },
     "j03": {
       "found": null,
-      "explored": 33
+      "explored": 20
     },
     "j04": {
       "found": null,
-      "explored": 5
+      "explored": 2
     },
     "j05": {
       "found": null,
-      "explored": 5
+      "explored": 2
     },
     "j06": {
       "found": null,
-      "explored": 313
+      "explored": 169
     }
   },
   "misc": {

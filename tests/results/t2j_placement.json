@@ -201,7 +201,7 @@
     "id": "U12-667x375",
     "desc": "HP 667x375: setiap soal bisa dijawab (pilihan ≥ 44 px, tombol Lanjut bisa dicapai) sampai hasil",
     "ok": true,
-    "note": "pilihan terkecil 48 px, Lanjut tercapai=true, selesai=true"
+    "note": "pilihan terkecil 44 px, Lanjut tercapai=true, selesai=true"
   },
   {
     "id": "U13",

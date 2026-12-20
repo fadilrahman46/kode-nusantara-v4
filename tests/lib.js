@@ -3,26 +3,42 @@
 // agar logika internal bisa diperiksa. Tidak ada kode game yang diubah.
 const http=require('http'),fs=require('fs'),path=require('path');
 const puppeteer=require('puppeteer-core');
-const TARGET=process.env.TARGET||path.resolve(__dirname,'../kode-nusantara-prototipe.html');
-const THREE_PATH=require.resolve('three/build/three.min.js'); // r128, sama dengan CDN yang dipakai halaman
+fs.mkdirSync(path.join(__dirname,'results'),{recursive:true});
+fs.mkdirSync(path.join(__dirname,'evidence'),{recursive:true});
+const TARGET=process.env.TARGET||path.resolve(__dirname,'../pwa/index.html');
+let THREE_PATH=null; try{ THREE_PATH=require.resolve('three/build/three.min.js'); }catch(e){}
 const HOOK=";(function(){var R=THREE.WebGLRenderer;THREE.WebGLRenderer=function(a){var r=new R(a);window.__r=r;return r;};THREE.WebGLRenderer.prototype=R.prototype;})();";
-const MARK="ready.then(()=>{ initThree(); loadStage(startStage()); });\n})();";
+const MARK_RE=/initThree\(\);\r?\nloadStage\(startStage\(\)\);/;
+const EXPORT_LINE="\nwindow.__t={STAGES,tierOf,apply,freshWorld,setStage:s=>{stage=s;},getStage:()=>stage,getRunning:()=>running,getAttempt:()=>attempt,getLogs:()=>logs,showVal,HINT_COST,RUNS_FOR_3,getProgram:()=>program,getScene:()=>({camera,meshes,labelSprites}),setSeed:i=>{seedIdx=i;pendingSeed=null;},showSeed:i=>{seedIdx=i;pendingSeed=null;buildScene();world=freshWorld();syncScene(true);},getSeed:()=>seedIdx,getPending:()=>pendingSeed,simulate,checkOtherSeeds,condText,cardText,pseudo,loadStage,interpret,execStep,T1_BANK,getTests:()=>tests,getTestRun:()=>testRun,t1Blocked,markWin:(id,st)=>{ const k=STAGES.find(x=>x.id===id); const keep=stage; stage=k; recordWin(st||3); stage=keep; },setProgram:p=>{program=p;programChanged();},GATES,gateChoices,openGate,gateAnswer,gateAfter,gateReady,lockReason,getGateRun:()=>gateRun,getProgress:()=>progress,GATE_BONUS_MAKS_SALAH,TDEF,T2_BANK,T3_BANK,tBlocked,tPassed,tPrasyarat,tStatusText,waktuRun,turunRun,treeLists,brankasRun,gTick,EXS,openTest,tierDone,seniorOpen,tests:()=>tests,showResult};";
 function patched(){
-  const h=fs.readFileSync(TARGET,'utf8'); if(!h.includes(MARK)) throw new Error('penanda ekspor tidak ditemukan');
+  const h=fs.readFileSync(TARGET,'utf8'); if(!MARK_RE.test(h)) throw new Error('penanda ekspor tidak ditemukan');
   let out=h;
   const ti=out.indexOf('<script id="three-inline">'); if(ti>=0){ const end=out.indexOf('</script>',ti)+9; out=out.slice(0,end)+'<script>'+HOOK+'</script>'+out.slice(end); }
-  return out.replace(MARK,"ready.then(()=>{ initThree(); loadStage(startStage()); });\nwindow.__t={STAGES,apply,freshWorld,setStage:s=>{stage=s;},getStage:()=>stage,getRunning:()=>running,getAttempt:()=>attempt,getLogs:()=>logs,showVal,HINT_COST,MULT,RUNS_FOR_3,getProgram:()=>program,getScene:()=>({camera,meshes,labelSprites}),setSeed:i=>{seedIdx=i;pendingSeed=null;},showSeed:i=>{seedIdx=i;pendingSeed=null;buildScene();world=freshWorld();syncScene(true);},getSeed:()=>seedIdx,getPending:()=>pendingSeed,simulate,checkOtherSeeds,condText,cardText,pseudo,loadStage,interpret,execStep,getProgram:()=>program,T1_BANK,getTests:()=>tests,getTestRun:()=>testRun,t1Blocked,markWin:(id,st)=>{ const k=STAGES.find(x=>x.id===id); const keep=stage; stage=k; recordWin(st||3); stage=keep; },setProgram:p=>{program=p;programChanged();},GATES,gateChoices,gateTiles,gateTilesOk,openGate,gateAnswer,gateAfter,gateReady,lockReason,getGateRun:()=>gateRun,setDiff:d=>{diff=d;},getProgress:()=>progress,GATE_BONUS_MAKS_SALAH,TDEF,T2_BANK,T3_BANK,tBlocked,tPassed,tPrasyarat,tStatusText,waktuRun,turunRun,treeLists,brankasRun,gTick,EXS,openTest,tierDone,seniorOpen,tests:()=>tests,showResult};\n})();");
+  return out.replace(MARK_RE,m=>m+EXPORT_LINE);
 }
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.png':'image/png','.woff2':'font/woff2','.json':'application/json; charset=utf-8'};
 let server,PORT;
 async function serve(){
   if(server) return PORT;
-  server=http.createServer((q,s)=>{ s.setHeader('content-type','text/html; charset=utf-8'); s.end(q.url.startsWith('/raw')?fs.readFileSync(TARGET,'utf8'):patched()); });
+  const baseDir=path.dirname(TARGET);
+  server=http.createServer((q,s)=>{
+    const clean=decodeURIComponent(q.url.split('?')[0]);
+    if(clean==='/'||clean==='/index.html'){ s.setHeader('content-type','text/html; charset=utf-8'); return s.end(patched()); }
+    if(clean.startsWith('/raw')){ s.setHeader('content-type','text/html; charset=utf-8'); return s.end(fs.readFileSync(TARGET,'utf8')); }
+    const fp=path.resolve(baseDir,'.'+clean);
+    if(fp.startsWith(baseDir)&&fs.existsSync(fp)&&fs.statSync(fp).isFile()){
+      s.setHeader('content-type',MIME[path.extname(fp)]||'application/octet-stream');
+      return s.end(fs.readFileSync(fp));
+    }
+    s.statusCode=404; s.end('nf');
+  });
   await new Promise(r=>server.listen(0,'127.0.0.1',r)); PORT=server.address().port; return PORT;
 }
 async function launch(){
-  let p,args=[];
-  if(process.env.CHROME_PATH) p=process.env.CHROME_PATH; else { const c=require('@sparticuz/chromium'); const ch=c.default||c; p=await ch.executablePath(); args=ch.args.filter(a=>!/single-process|no-zygote/.test(a)); }
-  const browser=await puppeteer.launch({executablePath:p,headless:'shell',protocolTimeout:+(process.env.PROTO_TIMEOUT||60000),args:[...args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
+  const winChrome='C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+  let p=process.env.CHROME_PATH||(fs.existsSync(winChrome)?winChrome:null),args=[],hl=true;
+  if(!p){ const c=require('@sparticuz/chromium'); const ch=c.default||c; p=await ch.executablePath(); args=ch.args.filter(a=>!/single-process|no-zygote/.test(a)); hl='shell'; }
+  const browser=await puppeteer.launch({executablePath:p,headless:hl,protocolTimeout:+(process.env.PROTO_TIMEOUT||180000),args:[...args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox','--disable-gpu-sandbox','--disable-crash-reporter']});
   await serve(); return browser;
 }
 async function newPage(browser,o={}){
@@ -39,7 +55,7 @@ async function newPage(browser,o={}){
   const net={three:0,fontsBlocked:0};
   page.on('request',req=>{ const u=req.url();
     if(offline&&!u.startsWith('http://127.0.0.1')){ net.offlineBlocked=(net.offlineBlocked||0)+1; return req.abort(); }
-    if(/cdnjs\.cloudflare\.com.*three/.test(u)){ net.three++; if(blockThree) return req.abort(); return req.respond({status:200,contentType:'application/javascript',body:fs.readFileSync(THREE_PATH,'utf8')+HOOK}); }
+    if(/cdnjs\.cloudflare\.com.*three/.test(u)){ net.three++; if(blockThree||!THREE_PATH) return req.abort(); return req.respond({status:200,contentType:'application/javascript',body:fs.readFileSync(THREE_PATH,'utf8')+HOOK}); }
     if(/fonts\.(googleapis|gstatic)\.com/.test(u)){ net.fontsBlocked++; return req.abort(); }
     req.continue(); });
   const errors=[];
@@ -81,6 +97,25 @@ async function pickChoice(page,cardIdx,choices){ // choices: [[judulGrup,teks],.
   for(const [g,txt] of choices){ await page.evaluate((g,txt)=>{ const grp=[...document.querySelectorAll('#pickBody .pick-group')].find(x=>x.querySelector('h3').textContent===g); const b=[...grp.querySelectorAll('button')].find(b=>b.textContent.trim()===txt||b.textContent.includes(txt)); if(!b) throw new Error('pilihan tidak ada: '+g+'/'+txt); b.click(); },g,txt); }
   await page.click('#pickDone'); await sleep(60);
 }
+async function openMenuTab(page,tab){
+  const isOpen=await page.evaluate(()=>!document.querySelector('#ovMenu').hidden);
+  if(!isOpen){ await page.click('#btnMenu'); await sleep(60); }
+  await page.evaluate(t=>{ const b=document.querySelector('#menuTabs .menu-tab[data-tab="'+t+'"]'); if(!b) throw new Error('tab menu tidak ada: '+t); b.click(); },tab);
+  await sleep(50);
+}
 const ID_BY_IDX=['p0','b7','b8']; // kompatibilitas: indeks lama 0/1/2 = p0/b7/b8
-async function openStage(page,id){ if(typeof id==='number') id=ID_BY_IDX[id]; await page.click('#btnMenu'); await sleep(60); await page.evaluate(i=>document.querySelector('.stage-item[data-id="'+i+'"]').click(),id); await sleep(250); }
-module.exports={launch,newPage,sleep,suite,rect,bubble,boardCards,click,mouseDrag,dragPaletteToBoard,waitIdle,runAndWait,overlayOpen,pickChoice,openStage,PORTF:()=>PORT};
+async function openStage(page,id){
+  if(typeof id==='number') id=ID_BY_IDX[id];
+  await page.click('#btnMenu'); await sleep(60);
+  await page.evaluate(i=>{
+    if(window.__t&&window.__t.STAGES&&window.__t.tierOf){
+      const s=window.__t.STAGES.find(x=>x.id===i);
+      if(s){ const tab=document.querySelector('#menuTabs .menu-tab[data-tab="'+window.__t.tierOf(s)+'"]'); if(tab) tab.click(); }
+    }
+    const item=document.querySelector('.stage-item[data-id="'+i+'"]');
+    if(!item) throw new Error('tahap tidak ditemukan di menu: '+i);
+    item.click();
+  },id);
+  await sleep(250);
+}
+module.exports={launch,newPage,sleep,suite,rect,bubble,boardCards,click,mouseDrag,dragPaletteToBoard,waitIdle,runAndWait,overlayOpen,pickChoice,openStage,openMenuTab,PORTF:()=>PORT};

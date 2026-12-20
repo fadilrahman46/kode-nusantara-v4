@@ -12,7 +12,7 @@ const VPS=[
 const measure=p=>p.evaluate(()=>{
   const R=s=>{const e=document.querySelector(s); if(!e) return null; const r=e.getBoundingClientRect(); return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)};};
   const tops=new Set([...document.querySelectorAll('.controls > *')].filter(e=>e.offsetParent!==null).map(e=>Math.round(e.getBoundingClientRect().top)));
-  const small=[...document.querySelectorAll('.ctl,.tb-btn,.tb-select,.palette .card,.board .card,.trash,.bubble .close,.hint-actions button,.talk')].filter(e=>e.offsetParent!==null).map(e=>{const r=e.getBoundingClientRect();return {e:(e.id?'#'+e.id:e.className.split(' ')[0])+':'+(e.textContent||'').trim().slice(0,12),w:Math.round(r.width),h:Math.round(r.height)};}).filter(x=>x.w<44||x.h<44);
+  const small=[...document.querySelectorAll('.ctl,.tb-btn,.palette .card,.board .card,.trash,.bubble .close,.hint-actions button,.talk')].filter(e=>e.offsetParent!==null).map(e=>{const r=e.getBoundingClientRect();return {e:(e.id?'#'+e.id:e.className.split(' ')[0])+':'+(e.textContent||'').trim().slice(0,12),w:Math.round(r.width),h:Math.round(r.height)};}).filter(x=>x.w<44||x.h<44);
   const world=R('#worldWrap'), bub=document.querySelector('#bubble').hidden?null:R('#bubble');
   const pal=document.querySelector('#palette'), brd=document.querySelector('#board');
   return {vw:innerWidth,vh:innerHeight,topbar:R('.topbar'),world,editor:R('#editor'),palette:R('#palette'),board:R('#board'),controls:R('.controls'),controlRows:tops.size,
@@ -53,8 +53,8 @@ const measure=p=>p.evaluate(()=>{
     await tap('#palette .card',0); await tap('#palette .card',0); await tap('#palette .card',0); await L.sleep(150);
     m.b7_isi=await measure(p); await p.screenshot({path:EV+`${v.n}_b7_papan.png`});
     if(v.n==='hp-portrait-360x740'){ await tap('#boardList .card',0); await L.sleep(250); await p.screenshot({path:EV+`${v.n}_b7_picker.png`}); m.picker=await p.evaluate(()=>{const s=document.querySelector('#ovPick .sheet').getBoundingClientRect();return {sheetH:Math.round(s.height),vh:innerHeight,btnMin:Math.min(...[...document.querySelectorAll('#pickBody button')].map(b=>Math.round(b.getBoundingClientRect().height)))};}); await p.click('#pickDone'); }
-    await L.openStage(p,2); await p.select('#diff','hard'); await L.sleep(300); await p.click('#bubbleClose').catch(()=>{});
-    for(let i=0;i<4;i++) await tap('#palette .card',i%4);
+    await L.openStage(p,2); await L.sleep(150); await p.click('#bubbleClose').catch(()=>{});
+    for(let i=0;i<3;i++) await tap('#palette .card',i%2);
     m.b8_hard=await measure(p); await p.screenshot({path:EV+`${v.n}_b8_hard.png`});
     all[v.n]={m,errors}; await ctx.close(); console.log('selesai',v.n); fs.writeFileSync(PART+v.n+'.json',JSON.stringify({data:all[v.n],retries:attempt>1?attempt-1:0})); break;
   }catch(e){ retries[v.n]=attempt; console.log('ULANG',v.n,attempt,e.message.split('\n')[0].slice(0,80)); if(attempt===3) throw e; } } }
@@ -64,7 +64,7 @@ const measure=p=>p.evaluate(()=>{
   // ----- asersi -----
   for(const v of VPS){ const m=all[v.n].m, o=v.n;
     await S.t('X-'+o+'-a','Tidak ada scroll horizontal pada dokumen (semua keadaan)',()=>({ok:Object.values(m).every(x=>!x.vw||!x.docOverflowX),note:''}));
-    await S.t('X-'+o+'-b','Papan Program menampilkan seluruh kartu (3) tanpa scroll (b7/b8)',()=>({ok:m.b7_isi.boardVisibleRows>=m.b7_isi.boardCards&&m.b8_hard.boardVisibleRows>=m.b8_hard.boardCards,note:`b7: ${m.b7_isi.boardVisibleRows}/${m.b7_isi.boardCards} kartu terlihat utuh (papan ${m.b7_isi.board.h}px); b8: ${m.b8_hard.boardVisibleRows}/${m.b8_hard.boardCards} (${m.b8_hard.board.h}px)`}));
+    await S.t('X-'+o+'-b','Papan Program menampilkan ≥ 2 baris penuh tanpa terpotong di layar pendek (dan seluruh kartu di layar normal)',()=>{ const need=v.h<420?2:m.b7_isi.boardCards; return {ok:m.b7_isi.boardVisibleRows>=need&&m.b8_hard.boardVisibleRows>=need,note:`b7: ${m.b7_isi.boardVisibleRows}/${m.b7_isi.boardCards} kartu terlihat utuh (papan ${m.b7_isi.board.h}px); b8: ${m.b8_hard.boardVisibleRows}/${m.b8_hard.boardCards} (${m.b8_hard.board.h}px)`}; });
     S.info('X-'+o+'-c','[proksi lama, diganti X-h] Bubble dialog menutupi tinggi area dunia saat stage dibuka (b7)',`${m.b7_bubble.bubbleCover}% dari tinggi dunia (bubble ${m.b7_bubble.bubble?m.b7_bubble.bubble.h:0}px; dunia ${m.b7_bubble.world.h}px)`);
     await S.t('X-'+o+'-d','Semua tombol/kartu ≥ 44×44 px (target sentuh)',()=>({ok:m.b8_hard.smallTargets.length===0,note:m.b8_hard.smallTargets.map(x=>`${x.e} ${x.w}×${x.h}`).join('; ')}));
     await S.t('X-'+o+'-e','Baris tombol kontrol muat ≤ 2 baris dan seluruhnya terlihat di layar',()=>({ok:m.b7_isi.controlRows<=2&&m.b7_isi.controlsBottomVisible,note:`${m.b7_isi.controlRows} baris; dasar kontrol di y=${m.b7_isi.controls.y+m.b7_isi.controls.h} dari ${m.b7_isi.vh}`}));

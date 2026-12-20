@@ -3,19 +3,19 @@
     "id": "U1",
     "desc": "Menu: baris “Gerbang Si Teka” muncul setelah MA03, MA06, MB03, MB06, EX03, EX06 dan terkunci sampai tahap itu selesai; tahap lain tidak terkunci olehnya",
     "ok": true,
-    "note": "{\"before\":[\"g_ma03:true\",\"g_ma06:true\",\"g_mb03:true\",\"g_mb06:true\",\"g_ex03:true\",\"g_ex06:true\"],\"after\":{\"g\":[{\"id\":\"g_ma03\",\"locked\":false},{\"id\":\"g_ma06\",\"locked\":true},{\"id\":\"g_mb03\",\"locked\":true},{\"id\":\"g_mb06\",\"locked\":true},{\"id\":\"g_ex03\",\"locked\":true},{\"id\":\"g_ex06\",\"locked\":true}],\"ma04\":false,\"prev\":\"ma03\"}}"
+    "note": "{\"before\":[\"g_ma03:true\",\"g_ma06:true\",\"g_mb03:true\",\"g_mb06:true\",\"g_ex03:true\",\"g_ex06:true\"],\"after\":{\"g\":[{\"id\":\"g_ma03\",\"locked\":false,\"txt\":\"🦉Gerbang Si TekaTeka-teki setelah misi ini. Tidak mengunci tahap lain.Gerbang Cermin · rekursi\"},{\"id\":\"g_ma06\",\"locked\":true,\"txt\":\"🔒Gerbang Si TekaSelesaikan MA06 dulu.Gerbang Perpustakaan · cari biner\"},{\"id\":\"g_mb03\",\"locked\":true,\"txt\":\"🔒Gerbang Si TekaSelesaikan MB03 dulu.Gerbang Cetakan · cetakan dan objek\"},{\"id\":\"g_mb06\",\"locked\":true,\"txt\":\"🔒Gerbang Si TekaSelesaikan MB06 dulu.Gerbang Silsilah · pewarisan\"},{\"id\":\"g_ex03\",\"locked\":true,\"txt\":\"🔒Gerbang Si TekaSelesaikan EX03 dulu.Gerbang Detak · aturan dan detak\"},{\"id\":\"g_ex06\",\"locked\":true,\"txt\":\"🔒Gerbang Si TekaSelesaikan EX06 dulu.Gerbang Antrean · antrean dan pembagian beban\"}],\"ma04\":false,\"prev\":\"ma03\"}}"
   },
   {
     "id": "U2",
     "desc": "Menang MA03 → tombol “Gerbang Si Teka” di layar hasil → gerbang terbuka dengan teka-teki hitung(n)",
     "ok": true,
-    "note": "{\"ov\":true,\"vis\":true,\"stem\":\"🦉 Berapa hasil hitung(4)?\",\"opts\":[\"32\",\"1\",\"16\",\"2\"]}"
+    "note": "{\"ov\":true,\"vis\":true,\"stem\":\"🦉 Berapa hasil hitung(4)?\",\"opts\":[\"1\",\"16\",\"2\",\"32\"]}"
   },
   {
     "id": "U3",
     "desc": "Jawab benar dengan ketukan → “Benar!”, penjelasan, bonus; Lanjut → memuat MA04 (tahap berikutnya)",
     "ok": true,
-    "note": "{\"dis\":true,\"en\":true,\"live\":\"Benar!\",\"t\":\"Cari Satu per SatuMA04 · Perpustakaan · Mudah\"}"
+    "note": "{\"dis\":true,\"en\":true,\"live\":\"Benar!\",\"t\":\"Cari Satu per SatuMA04 · Perpustakaan\"}"
   },
   {
     "id": "U4",
@@ -36,16 +36,10 @@
     "note": "t-opt|radio checked=1 closed=true rec=false"
   },
   {
-    "id": "U7",
-    "desc": "Tingkat Sulit: gerbang berbentuk ubin; ketuk ubin menyusun jawaban, ketuk lagi melepas, Hapus; benar → bonus",
-    "ok": true,
-    "note": "{\"st\":{\"tiles\":[\"6\",\"4\",\"5\",\"2\",\"1\",\"0\"],\"opts\":0,\"ans\":\"10\"},\"s1\":1,\"s2\":0,\"live\":\"Benar!\"}"
-  },
-  {
     "id": "U8",
     "desc": "Progres gerbang tersimpan di perangkat: muat ulang halaman → status, bonus, dan ✓ di menu bertahan; “Hapus progres” menghapusnya",
     "ok": true,
-    "note": "{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":1,\"at\":\"2026-11-24\"} | 🦉Gerbang Si TekaTerjawab, bonus misi 🌟Gerbang Cermin · rekursi🌟"
+    "note": "{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":1,\"at\":\"2026-12-20\"} | 🦉Gerbang Si TekaTerjawab, bonus misi 🌟Gerbang Cermin · rekursi🌟"
   },
   {
     "id": "U9",
@@ -54,50 +48,26 @@
     "note": "🦉 Objek kambing dibuat dari cetakan Hewan, bukan Burung. Bisakah kambing.terbang() dipanggil?"
   },
   {
-    "id": "L-hp-tegak 360×740-easy",
-    "desc": "Tata letak hp-tegak 360×740, pilihan: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
+    "id": "L-hp-tegak 360×740",
+    "desc": "Tata letak hp-tegak 360×740: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
     "ok": true,
     "note": "12 soal diperiksa"
   },
   {
-    "id": "L-hp-tegak 360×740-hard",
-    "desc": "Tata letak hp-tegak 360×740, ubin: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
+    "id": "L-hp-tegak 390×844",
+    "desc": "Tata letak hp-tegak 390×844: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
     "ok": true,
     "note": "12 soal diperiksa"
   },
   {
-    "id": "L-hp-tegak 390×844-easy",
-    "desc": "Tata letak hp-tegak 390×844, pilihan: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
+    "id": "L-hp-mendatar 667×375",
+    "desc": "Tata letak hp-mendatar 667×375: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
     "ok": true,
     "note": "12 soal diperiksa"
   },
   {
-    "id": "L-hp-tegak 390×844-hard",
-    "desc": "Tata letak hp-tegak 390×844, ubin: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
-    "ok": true,
-    "note": "12 soal diperiksa"
-  },
-  {
-    "id": "L-hp-mendatar 667×375-easy",
-    "desc": "Tata letak hp-mendatar 667×375, pilihan: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
-    "ok": true,
-    "note": "12 soal diperiksa"
-  },
-  {
-    "id": "L-hp-mendatar 667×375-hard",
-    "desc": "Tata letak hp-mendatar 667×375, ubin: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
-    "ok": true,
-    "note": "12 soal diperiksa"
-  },
-  {
-    "id": "L-tablet 820×1180-easy",
-    "desc": "Tata letak tablet 820×1180, pilihan: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
-    "ok": true,
-    "note": "12 soal diperiksa"
-  },
-  {
-    "id": "L-tablet 820×1180-hard",
-    "desc": "Tata letak tablet 820×1180, ubin: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
+    "id": "L-tablet 820×1180",
+    "desc": "Tata letak tablet 820×1180: lembar muat di layar, tanpa gulir mendatar, tombol ≥ 44 px, tombol Jawab terjangkau",
     "ok": true,
     "note": "12 soal diperiksa"
   },

@@ -3,7 +3,7 @@ const L=require('./lib');
 (async()=>{
   const b=await L.launch(); const S=L.suite('t2h_progres');
   const fast=p=>p.evaluate(()=>{ if(document.querySelector('#btnSpeed').textContent==='🐢') document.querySelector('#btnSpeed').click(); });
-  const menu=async p=>{ await p.click('#btnMenu'); await L.sleep(80); return p.evaluate(()=>[...document.querySelectorAll('.stage-item')].map(e=>({id:e.dataset.id,locked:e.classList.contains('locked'),why:(e.querySelector('small')||{}).textContent||'',stars:(e.querySelector('em')||{}).textContent||''}))); };
+  const menu=async p=>{ await p.click('#btnMenu'); await L.sleep(80); return p.evaluate(()=>{ const out=[]; for(const b of [...document.querySelectorAll('#menuTabs .menu-tab')].filter(x=>!x.dataset.tab.startsWith('__'))){ b.click(); document.querySelectorAll('.stage-item:not(.gate-item)').forEach(e=>out.push({id:e.dataset.id,locked:e.classList.contains('locked'),why:(e.querySelector('small')||{}).textContent||'',stars:(e.querySelector('em')||{}).textContent||''})); } const beg=document.querySelector('#menuTabs .menu-tab[data-tab="Beginner"]'); if(beg) beg.click(); return out; }); };
   const closeMenu=p=>p.evaluate(()=>document.querySelector('#ovMenu [data-close]').click());
   const title=p=>p.evaluate(()=>document.querySelector('#stageMini').textContent);
   const winB01=async p=>{ try{ await p.click('#bubbleClose'); }catch(e){} await fast(p); for(let i=0;i<4;i++){ await p.click('#palette .card[data-type="maju"]'); await L.sleep(60); } await L.runAndWait(p); return L.overlayOpen(p,'#ovResult'); };
@@ -16,10 +16,12 @@ const L=require('./lib');
       const g=id=>m.find(x=>x.id===id); return {ok:won&&lbl==='Tahap berikutnya'&&t==='Tikungan'&&/★/.test(g('p0').stars)&&!g('s02').locked&&g('s03').locked,note:`hasil=${won} tombol=${lbl} sekarang=${t} B01=${g('p0').stars}`}; });
     await S.t('P4','Muat ulang halaman: progres tetap ada dan permainan lanjut di tahap terakhir (B02)',async()=>{ await p.reload({waitUntil:'load'}); await L.sleep(800); const t=await title(p); const m=await menu(p); await closeMenu(p); const g=id=>m.find(x=>x.id===id);
       return {ok:t==='Tikungan'&&!g('s02').locked&&/★/.test(g('p0').stars),note:`mulai di ${t}; B01=${g('p0').stars}`}; });
-    await S.t('P5','Hapus progres butuh dua ketukan; sesudahnya B02 terkunci lagi',async()=>{ await p.click('#btnMenu'); await L.sleep(80); await p.click('#progClear'); await L.sleep(60); const armed=await p.evaluate(()=>document.querySelector('#progClear').textContent);
-      const mid=await p.evaluate(()=>document.querySelector('.stage-item[data-id="s02"]').classList.contains('locked')); await p.click('#progClear'); await L.sleep(120); const after=await p.evaluate(()=>document.querySelector('.stage-item[data-id="s02"]').classList.contains('locked')); await closeMenu(p);
+    await S.t('P5','Hapus progres butuh dua ketukan; sesudahnya B02 terkunci lagi',async()=>{ await L.openMenuTab(p,'__set__'); await p.click('#progClear'); await L.sleep(60); const armed=await p.evaluate(()=>document.querySelector('#progClear').textContent);
+      await L.openMenuTab(p,'Beginner'); const mid=await p.evaluate(()=>document.querySelector('.stage-item[data-id="s02"]').classList.contains('locked'));
+      await L.openMenuTab(p,'__set__'); await p.click('#progClear'); await p.click('#progClear'); await L.sleep(120);
+      await L.openMenuTab(p,'Beginner'); const after=await p.evaluate(()=>document.querySelector('.stage-item[data-id="s02"]').classList.contains('locked')); await closeMenu(p);
       return {ok:/Ketuk lagi/.test(armed)&&!mid&&after,note:`ketukan 1: “${armed}”, terkunci sesudah ketukan 2=${after}`}; });
-    await S.t('P6','“Buka semua tahap (pengajar)” membuka semua dan tetap aktif setelah muat ulang',async()=>{ await p.click('#btnMenu'); await L.sleep(80); await p.click('#optOpenAll'); await L.sleep(100); const a=(await p.evaluate(()=>document.querySelectorAll('.stage-item.locked').length)); await closeMenu(p); await p.reload({waitUntil:'load'}); await L.sleep(600); const m=await menu(p); await closeMenu(p);
+    await S.t('P6','“Buka semua tahap (pengajar)” membuka semua dan tetap aktif setelah muat ulang',async()=>{ await L.openMenuTab(p,'__set__'); await p.click('#optOpenAll'); await L.sleep(100); await L.openMenuTab(p,'Beginner'); const a=(await p.evaluate(()=>document.querySelectorAll('.stage-item.locked').length)); await closeMenu(p); await p.reload({waitUntil:'load'}); await L.sleep(600); const m=await menu(p); await closeMenu(p);
       return {ok:a===0&&m.every(x=>!x.locked),note:`terkunci sesudah centang=${a}, sesudah muat ulang=${m.filter(x=>x.locked).length}`}; });
     await S.t('P7','Tidak ada galat konsol selama alur progres',()=>({ok:errors.length===0,note:errors.join(' | ')}));
     await ctx.close(); }

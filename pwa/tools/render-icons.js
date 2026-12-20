@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'); const path=require('path');
-const OUT=path.join(__dirname,'icons'); const NAVY='#26345E';
+const OUT=path.join(__dirname,'..','icons'); const NAVY='#26345E';
 const art=`<g><circle cx="54" cy="40" r="19" fill="#FFC23C" opacity=".28"/><circle cx="54" cy="40" r="12" fill="#FFC23C" opacity=".35"/>
 <rect x="52" y="46" width="4" height="30" rx="1.5" fill="#E2C48A"/><circle cx="54" cy="40" r="8" fill="#FFD76A"/><circle cx="51.5" cy="37.5" r="2.2" fill="#FFF3C4"/>
 <ellipse cx="54" cy="79" rx="26" ry="7" fill="#C9A66B"/><path d="M33 78 Q43 62 54 62 Q65 62 75 78 Z" fill="#2F7D58"/>

@@ -8,12 +8,15 @@ const L=require('./lib');
   const dash=p=>p.evaluate(()=>{ const e=document.querySelector('#sysView'); return {vis:getComputedStyle(e).display!=='none',txt:e.textContent.replace(/\s+/g,' ').trim()}; });
   const bub=p=>L.bubble(p);
   const SE=['se01','se02','se03','se04','se05','se06','se07','se08','se09','se10'];
-  await S.t('U1','Menu: kepala “Senior” (0 dari 10), SE01 terkunci sampai semua Middle B selesai, SE02 terkunci sampai SE01 selesai',()=>W(async p=>{
-    await p.click('#btnMenu'); await L.sleep(100);
-    const a=await p.evaluate(()=>({head:[...document.querySelectorAll('.tier-head')].map(e=>e.textContent.replace(/\s+/g,' ').trim()),se01:document.querySelector('.stage-item[data-id="se01"]').classList.contains('locked'),txt:document.querySelector('.stage-item[data-id="se01"]').textContent.replace(/\s+/g,' ').trim()}));
-    await p.keyboard.press('Escape'); await markUpTo(p,'mb10'); await p.click('#btnMenu'); await L.sleep(100);
-    const c=await p.evaluate(()=>({se01:document.querySelector('.stage-item[data-id="se01"]').classList.contains('locked'),se02:document.querySelector('.stage-item[data-id="se02"]').classList.contains('locked'),mb10:document.querySelector('.stage-item[data-id="mb10"]').classList.contains('locked'),n:document.querySelectorAll('.stage-item[data-id^="se"]').length}));
-    return {ok:/Senior0 dari 10 selesai|Senior ?0 dari 10/.test(a.head.join('|'))&&a.se01&&/Middle B/.test(a.txt)&&!c.se01&&c.se02&&c.n===10,note:JSON.stringify({a,c})}; },{w:1280,h:720,locked:true}));
+  await S.t('U1','Menu: kepala “Senior” (0/10), SE01 terkunci sampai semua Middle B selesai, SE02 terkunci sampai SE01 selesai',()=>W(async p=>{
+    await L.openMenuTab(p,'Senior');
+    const a=await p.evaluate(()=>({bar:document.querySelector('#menuTierBar').textContent.replace(/\s+/g,' ').trim(),se01:document.querySelector('.stage-item[data-id="se01"]').classList.contains('locked'),txt:document.querySelector('.stage-item[data-id="se01"]').textContent.replace(/\s+/g,' ').trim()}));
+    await p.keyboard.press('Escape'); await markUpTo(p,'mb10'); await L.openMenuTab(p,'Middle B');
+    const mb10Locked=await p.evaluate(()=>document.querySelector('.stage-item[data-id="mb10"]').classList.contains('locked'));
+    await L.openMenuTab(p,'Senior');
+    const c=await p.evaluate(()=>({se01:document.querySelector('.stage-item[data-id="se01"]').classList.contains('locked'),se02:document.querySelector('.stage-item[data-id="se02"]').classList.contains('locked'),mb10:false,n:document.querySelectorAll('.stage-item[data-id^="se"]').length}));
+    c.mb10=mb10Locked;
+    return {ok:/Senior/.test(a.bar)&&/0\/10/.test(a.bar)&&a.se01&&/Middle B/.test(a.txt)&&!c.se01&&c.se02&&c.n===10,note:JSON.stringify({a,c})}; },{w:1280,h:720,locked:true}));
   await S.t('U2','SE02 dimainkan dengan ketukan: Kirim + dua Jika, picker menampilkan hanya pilihan yang berarti, lulus di semua keadaan, layar hasil',()=>W(async p=>{
     await load(p,'se02');
     for(let i=0;i<3;i++) await L.dragPaletteToBoard(p,i===0?0:1);

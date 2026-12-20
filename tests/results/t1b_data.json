@@ -12,11 +12,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s03": {
       "variants": 1,
@@ -30,11 +26,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s04": {
       "variants": 1,
@@ -48,11 +40,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s05": {
       "variants": 2,
@@ -72,11 +60,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s06": {
       "variants": 2,
@@ -96,11 +80,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s07": {
       "variants": 8,
@@ -156,11 +136,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s11": {
       "variants": 1,
@@ -174,11 +150,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s12": {
       "variants": 4,
@@ -210,11 +182,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     },
     "s13": {
       "variants": 2,
@@ -234,11 +202,7 @@
           "msg": ""
         }
       ],
-      "paletteOk": {
-        "easy": true,
-        "medium": true,
-        "hard": true
-      }
+      "paletteOk": true
     }
   },
   "neg": {
@@ -411,45 +375,25 @@
     "s13": []
   },
   "nojika": {
-    "s05/easy": {
+    "s05": {
       "solvedWithoutJika": null,
       "explored": 8
     },
-    "s05/hard": {
-      "solvedWithoutJika": null,
-      "explored": 63
-    },
-    "s06/easy": {
+    "s06": {
       "solvedWithoutJika": null,
       "explored": 33
     },
-    "s06/hard": {
-      "solvedWithoutJika": null,
-      "explored": 44
-    },
-    "s07/easy": {
+    "s07": {
       "solvedWithoutJika": null,
       "explored": 68
     },
-    "s07/hard": {
-      "solvedWithoutJika": null,
-      "explored": 68
-    },
-    "s12/easy": {
+    "s12": {
       "solvedWithoutJika": null,
       "explored": 85
     },
-    "s12/hard": {
-      "solvedWithoutJika": null,
-      "explored": 85
-    },
-    "s13/easy": {
+    "s13": {
       "solvedWithoutJika": null,
       "explored": 247192
-    },
-    "s13/hard": {
-      "solvedWithoutJika": null,
-      "explored": 298107
     }
   },
   "stageOrder": [

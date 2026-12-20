@@ -3,7 +3,7 @@
     "id": "R-mb04",
     "desc": "mb04: program acuan (7 kartu, batas 7) lulus di semua 3 keadaan; kartunya ada di palet; palet ≤ 7",
     "ok": true,
-    "note": "kartu 7/7, palet maks 6"
+    "note": "kartu 7/7, palet maks 5"
   },
   {
     "id": "R-mb05",
@@ -33,7 +33,7 @@
     "id": "R-mb09",
     "desc": "mb09: program acuan (8 kartu, batas 8) lulus di semua 3 keadaan; kartunya ada di palet; palet ≤ 7",
     "ok": true,
-    "note": "kartu 8/8, palet maks 6"
+    "note": "kartu 8/8, palet maks 5"
   },
   {
     "id": "R-mb10",

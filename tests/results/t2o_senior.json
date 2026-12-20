@@ -1,9 +1,9 @@
 [
   {
     "id": "U1",
-    "desc": "Menu: kepala “Senior” (0 dari 10), SE01 terkunci sampai semua Middle B selesai, SE02 terkunci sampai SE01 selesai",
+    "desc": "Menu: kepala “Senior” (0/10), SE01 terkunci sampai semua Middle B selesai, SE02 terkunci sampai SE01 selesai",
     "ok": true,
-    "note": "{\"a\":{\"head\":[\"Beginner0 dari 13 selesai\",\"Junior0 dari 14 selesai\",\"Middle A0 dari 10 selesai\",\"Middle B0 dari 10 selesai\",\"Senior0 dari 10 selesai\",\"Expert0 dari 10 selesai\"],\"se01\":true,\"txt\":\"🔒Loket PesananSelesaikan semua tahap Middle B dulu (kurang 10).SE01 · Pelabuhan Sistem\"},\"c\":{\"se01\":false,\"se02\":true,\"mb10\":false,\"n\":10}}"
+    "note": "{\"a\":{\"bar\":\"SeniorPapan Sistem: loket API, versi, cabang, peti, dan jalur rilis.0/10\",\"se01\":true,\"txt\":\"🔒Loket PesananSelesaikan semua tahap Middle B dulu (kurang 10).SE01 · Pelabuhan Sistem\"},\"c\":{\"se01\":false,\"se02\":true,\"mb10\":false,\"n\":10}}"
   },
   {
     "id": "U2",
@@ -15,7 +15,7 @@
     "id": "U3",
     "desc": "SE03: papan sudah berisi 3 kartu dari temanmu (penuh); Jalankan menunjukkan jawaban loket di dasbor; satu perbaikan menyelesaikannya",
     "ok": true,
-    "note": "{\"cards\":3,\"lab\":\"Papan Program (3/3 kartu)\",\"dash\":\"🏬 Loket gudangPesanan: kopi 2 · gula 1 · teh 3#1/gudang · pesan · kopi×2❓ tidak ditemukan#2/barang · pesan · gula×1✅ berhasil#3/barang · pesan · teh×3✅ berhasi\",\"bb\":\"Pesanan kopi belum sampai (0 dari 2). Permintaan #1 dijawab “tidak ditemukan”. Tidak apa-apa, coba lagi!\",\"ov\":true,\"rounds\":1}"
+    "note": "{\"cards\":3,\"lab\":\"Papan Program (3/3 kartu)\",\"dash\":\"🏬 Loket gudangPesanan: kopi 2 · gula 1 · teh 3#1/barang · pesan · kopi×2✅ berhasil#2/barang · pesan · gula×1✅ berhasil#3/barang · pesan · teh×6✋ isi ditolak (m\",\"bb\":\"Pesanan teh belum sampai (0 dari 3). Permintaan #3 dijawab “isi ditolak (maksimal 5 per permintaan)”.\",\"ov\":true,\"rounds\":1}"
   },
   {
     "id": "U4",
@@ -63,7 +63,7 @@
     "id": "DK",
     "desc": "Mode gelap: semua teks dasbor Papan Sistem (se04, se06, se09, se10, ex01, ex03, ex04, ex07, ex09) berkontras ≥ 4,5:1 terhadap latarnya sendiri",
     "ok": true,
-    "note": "se04:6.87(sy-okt:✅ sehat) | se06:6.39(sy-badt:2) | se09:5.52(off:–) | se10:6.39(:📭 stok habis) | ex01:7.1(sy-dim:belum ada aturan) | ex03:7.1(sy-dim:belum ada aturan) | ex04:7.1(sy-dim:belum ada kartu) | ex07:7.1(sy-dim:belum ada kartu) | ex09:7.1(sy-dim:belum ada kartu)"
+    "note": "se04:6.87(sy-okt:✅ sehat) | se06:6.39(sy-badt:3) | se09:5.52(off:–) | se10:6.39(:📭 stok habis) | ex01:7.1(sy-dim:belum ada aturan) | ex03:7.1(sy-dim:belum ada aturan) | ex04:7.1(sy-dim:belum ada kartu) | ex07:7.1(sy-dim:belum ada kartu) | ex09:7.1(sy-dim:belum ada kartu)"
   },
   {
     "id": "LT",

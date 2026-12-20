@@ -168,40 +168,16 @@
     "note": "kartu setelah retry=3"
   },
   {
-    "id": "U13a",
-    "desc": "Medium: hint 2 berbiaya −10%",
+    "id": "U13",
+    "desc": "Tidak ada pemilih tingkat kesulitan (#diff); pengalih tema Terang/Gelap/Ikuti perangkat bekerja",
     "ok": true,
-    "note": "Petunjuk 2 (−10% skor)"
-  },
-  {
-    "id": "U13b",
-    "desc": "Hard: hint 2 = −15% dan hint 3 TIDAK tersedia",
-    "ok": true,
-    "note": "Petunjuk 2 (−15% skor) | setelah hint 2: tombol=0"
+    "note": "{\"hasDiff\":false,\"tDark\":\"dark\",\"tLight\":\"light\"}"
   },
   {
     "id": "U14a",
     "desc": "Langkah: hasil langsung dinilai begitu KARTU TERAKHIR selesai (3 kartu → hasil setelah langkah ke-3)",
     "ok": true,
     "note": "overlay terbuka setelah langkah 1–4: false,false,true,true"
-  },
-  {
-    "id": "U14b",
-    "desc": "Sulit + Langkah → pengali ×1,25; 3★ (1 kali jalankan) → skor 125",
-    "ok": true,
-    "note": "3 dari 3 bintang | Skor 125★ Tujuan tercapai★ Tanpa hint pengurang skor★ Berhasil dalam 1 kali coba (batas bintang: 1)Tombol Langkah dipakai di tingkat Sulit: pengali skor ×1,25"
-  },
-  {
-    "id": "U15",
-    "desc": "Sulit tanpa Langkah, benar sekali jalan → 3★, skor 150 (pengali sementara ×1,5, F13)",
-    "ok": true,
-    "note": "Skor 150★ Tujuan tercapai★ Tanpa hint pengurang skor★ Berhasil dalam 1 kali coba (batas bintang: 1)"
-  },
-  {
-    "id": "U16",
-    "desc": "Ganti kesulitan yang membuang kartu → pemain diberi tahu (toast/pesan)",
-    "ok": true,
-    "note": "2 → 1 kartu; toast=\"1 kartu dibuang karena tidak ada di tingkat Mudah: Maju\""
   },
   {
     "id": "U19b",
@@ -237,13 +213,13 @@
     "id": "U23",
     "desc": "Tombol 🐇 mempercepat animasi (4 kartu)",
     "ok": true,
-    "note": "normal=2446ms, cepat=1618ms"
+    "note": "normal=2683ms, cepat=1486ms"
   },
   {
     "id": "U21",
-    "desc": "Ganti kesulitan 3× tanpa bermain → TIDAK menambah entri catatan uji",
+    "desc": "Berpindah tahap tanpa menekan Jalankan/Langkah → TIDAK menambah entri catatan uji",
     "ok": true,
-    "note": "entri catatan = 0 (semua runs=0)"
+    "note": "entri catatan = 0"
   },
   {
     "id": "U22",

@@ -1,11 +1,21 @@
-# Game Design Document — *Kode Nusantara* (MVP)
+# Game Design Document: *Kode Nusantara* (MVP)
 
-**Versi:** v0.4 (dokumen hidup). **Bagian "Perubahan v0.4", lalu "Perubahan v0.3", di bawah mengesampingkan bagian lama yang bertentangan.**
-**Perubahan dari v0.1:** perbaikan hasil review (Review_Dokumen_MVP.md butir 1–7): alur awal tanpa tes di depan + onboarding Papan Program, stage Beginner 4 dirancang ulang, kriteria bintang per stage, aturan riddle anti-blokir, bantuan di Hard, batas usia SD kelas 4, kebersihan dokumen.
-**Fase:** 2 — Pre-Production
+**Versi:** v0.6 (dokumen hidup). **Bagian "Catatan v0.6", lalu "Catatan v0.5", "Perubahan v0.4", dan "Perubahan v0.3", di bawah mengesampingkan bagian lama yang bertentangan.**
+**Perubahan dari v0.1:** perbaikan hasil review (Review_Dokumen_MVP.md butir 1-7): alur awal tanpa tes di depan + onboarding Papan Program, stage Beginner 4 dirancang ulang, kriteria bintang per stage, aturan riddle anti-blokir, bantuan di Hard, batas usia SD kelas 4, kebersihan dokumen.
+**Fase:** 2 (Pre-Production, aplikasi v27)
 **Cakupan dokumen:** hanya MVP = **Placement Test 1 + Mode Beginner + Mode Junior**.
 Sistem lengkap (Middle A/B, Senior, Expert, Test 2, sertifikat) ada di *Progression_Placement_Design.md v0.6*.
 
+
+## Catatan v0.6: sinkron dengan aplikasi v27 (20 Des 2026)
+
+| Bagian | Perubahan (berlaku pada v27) |
+|---|---|
+| §3.1, §6, §10 Cakupan tahap & kartu wadah | 63 tahap lengkap (`Beginner` 13, `Junior` 14, `Middle A` 10, `Middle B` 10, `Senior` 10, `Expert` 10), 6 Gerbang Si Teka, 3 ujian penempatan, dan kartu wadah bersarang penuh |
+| §3.2, §3.8, §3.9, §3.10, §3.12 Penghapusan tingkat kesulitan | `Easy/Medium/Hard` (`Mudah/Sedang/Sulit`) dihapus; satu mode terpadu per tahap, tombol Langkah selalu tersedia tanpa penalti pengali |
+| §7.1, §7.2 Orientasi mendatar, pembuka, profil lokal, & menu tab | Kunci `landscape` / `sensorLandscape`, target sentuh minimal 44x44 px, cutscene pembuka dengan tombol Jeda dan Lewati, profil lokal per perangkat (nama samaran + PIN opsional atau Tamu), serta menu 3 tab (`Peta`, `Ujian`, `Pengaturan`) |
+| §7.4 Tema tampilan & aksesibilitas | Pemilih tema (`Ikuti perangkat`, `Terang`, `Gelap`) terverifikasi kontras WCAG AA, pengurutan kartu via papan ketik (`Alt+ArrowUp` / `Alt+ArrowDown`), dan dukungan `prefers-reduced-motion` |
+| §8.1, §8.5, §8.6 Kemasan luring PWA & Android | Satu sumber `pwa/index.html` disinkronkan lewat `scripts/sync-build.js`, Three.js r128 dan font `Baloo 2` (`fonts/baloo2-latin.woff2`) tertanam lokal, `sw.js` `kn-v27-1`, serta proyek Android Capacitor 8.6.2 tanpa izin `android.permission.INTERNET` |
 
 ## Catatan v0.5 — prototipe v6 (15 Nov 2026)
 Prototipe memuat seluruh 13 stage Beginner. Dua hal dari prototipe yang **belum** sejalan dengan teks GDD di bawah: (1) kartu **Jika** di prototipe adalah satu kartu dengan satu tindakan per jalur, belum kartu wadah bersarang (§3 "bisa memuat kartu lain"); (2) stage dengan variasi acak dinilai terhadap **semua** keadaan, dan pesan gagalnya menyebut keadaan yang belum terpenuhi. Detail dan penyimpangan lain: Dokumentasi_Testing_Prototipe.md §15.5. GDD belum diubah isinya; keputusan apakah wadah bersarang dibuat sebelum Junior menunggu hasil playtest B05–B07.

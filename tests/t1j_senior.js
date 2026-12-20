@@ -29,7 +29,7 @@ const L=require('./lib');
     const cnt=p=>p.filter(c=>c.type!=='akhir').length;
     for(const id of Object.keys(REF)){ const st=T.STAGES.find(s=>s.id===id); T.setStage(st); const n=st.variants.length;
       const per=[]; for(let v=0;v<n;v++){ const r=T.simulate(REF[id],v); per.push(r.ok?'ok':`v${v}: ${r.msg}`); }
-      out.ref[id]={ok:per.every(x=>x==='ok'),msg:per.filter(x=>x!=='ok').join(' | '),len:cnt(REF[id]),limit:st.limit,n,pal:['easy','medium','hard'].every(d=>REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette[d].includes(c.type))),palMax:Math.max(...['easy','medium','hard'].map(d=>st.palette[d].length))};
+      out.ref[id]={ok:per.every(x=>x==='ok'),msg:per.filter(x=>x!=='ok').join(' | '),len:cnt(REF[id]),limit:st.limit,n,pal:REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette.includes(c.type)),palMax:st.palette.length};
       if(NEG[id]){ out.neg[id]={}; for(const [k,p] of Object.entries(NEG[id])){ let fail=null; for(let v=0;v<n&&!fail;v++){ const x=T.simulate(p,v); if(!x.ok) fail={v,msg:(x.msg||'').slice(0,200)}; } out.neg[id][k]=fail||{v:-1,msg:''}; out.neg[id][k].len=cnt(p); out.neg[id][k].limit=st.limit; } } }
     { const st=T.STAGES.find(s=>s.id==='se03'); T.setStage(st); out.neg.se03={}; out.misc.prefill=[];
       for(let v=0;v<st.variants.length;v++){ T.setSeed(v); const pf=st.prefill(); out.misc.prefill.push(pf.length); const x=T.simulate(pf,v); out.neg.se03['program teman apa adanya, keadaan '+v]={v:x.ok?-1:v,msg:(x.msg||'').slice(0,200),len:pf.length,limit:st.limit};

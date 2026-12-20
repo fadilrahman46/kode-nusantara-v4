@@ -5,10 +5,13 @@ const L=require('./lib');
   const ids=(p,re)=>p.evaluate(s=>window.__t.STAGES.filter(x=>new RegExp(s).test(x.code)).map(x=>x.id),re);
   const markAll=async(p,re)=>{ const l=await ids(p,re); await p.evaluate(l=>l.forEach(i=>window.__t.markWin(i)),l); };
   const BEG='^(?!J|MA|MB|SE|EX)', JUN='^J', MA='^MA', MB='^MB', SE='^SE';
-  const menu=p=>p.evaluate(()=>{ document.querySelector('#btnMenu').click(); const g=id=>document.querySelector(id); const lk=id=>{ const e=document.querySelector(`.stage-item[data-id="${id}"]`); return e?e.classList.contains('locked'):null; };
-    return {t1:{hidden:g('#menuTest').hidden,st:g('#menuTestStatus').textContent},t2:{hidden:g('#menuTest2').hidden,st:g('#menuTest2Status').textContent,dis:g('#menuTest2').getAttribute('aria-disabled')},t3:{hidden:g('#menuTest3').hidden,st:g('#menuTest3Status').textContent,dis:g('#menuTest3').getAttribute('aria-disabled')},
-      se01:lk('se01'),se02:lk('se02'),ex01:lk('ex01'),ex02:lk('ex02'),ma01:lk('ma01')}; });
-  const closeAny=p=>p.evaluate(()=>{ document.querySelectorAll('.overlay').forEach(o=>{ o.hidden=true; }); });
+  const menu=p=>p.evaluate(()=>{ document.querySelector('#btnMenu').click(); const tab=t=>document.querySelector('#menuTabs .menu-tab[data-tab="'+t+'"]').click(); const g=id=>document.querySelector(id); const lk=id=>{ const e=document.querySelector(`.stage-item[data-id="${id}"]`); return e?e.classList.contains('locked'):null; };
+    tab('__exam__'); const t1={hidden:g('#menuTest').hidden,st:g('#menuTestStatus').textContent}; const t2={hidden:g('#menuTest2').hidden,st:g('#menuTest2Status').textContent,dis:g('#menuTest2').getAttribute('aria-disabled')}; const t3={hidden:g('#menuTest3').hidden,st:g('#menuTest3Status').textContent,dis:g('#menuTest3').getAttribute('aria-disabled')};
+    tab('Middle A'); const ma01=lk('ma01');
+    tab('Senior'); const se01=lk('se01'), se02=lk('se02');
+    tab('Expert'); const ex01=lk('ex01'), ex02=lk('ex02');
+    return {t1,t2,t3,se01,se02,ex01,ex02,ma01}; });
+  const closeAny=p=>p.evaluate(()=>{ document.querySelectorAll('.overlay').forEach(o=>{ o.hidden=true; }); const a=document.querySelector('#app'); if(a){ a.inert=false; a.removeAttribute('aria-hidden'); } });
   const BANK={t2:'T2_BANK',t3:'T3_BANK'};
   // jawab satu ujian. wrong/dunno = indeks KONSEP
   const take=async(p,id,o={})=>{ await p.click('#testStart'); await L.sleep(80); const seen=[]; const n=await p.evaluate(()=>window.__t.getTestRun().n);
@@ -18,7 +21,7 @@ const L=require('./lib');
       await p.click(`#testBody .t-opt[data-v="${want}"]`); await L.sleep(30); await p.click('#testNext'); await L.sleep(50); }
     return seen; };
   const result=p=>p.evaluate(()=>({live:document.querySelector('#testLive').textContent,body:document.querySelector('#testBody').innerText}));
-  const open=async(p,k)=>{ await p.evaluate(()=>document.querySelector('#btnMenu').click()); await L.sleep(60); await p.click(k); await L.sleep(80); };
+  const open=async(p,k)=>{ await L.openMenuTab(p,'__exam__'); await p.click(k); await L.sleep(80); };
 
   { const {page:p,ctx,errors}=await L.newPage(b,{locked:true,path:'/?benih=111111'});
     await S.t('Q1','Pemain baru: tombol Ujian Senior dan Ujian Expert tersembunyi; Ujian Si Teka tampil',async()=>{ const m=await menu(p); return {ok:m.t2.hidden&&m.t3.hidden&&!m.t1.hidden,note:JSON.stringify([m.t1.hidden,m.t2.hidden,m.t3.hidden])}; });
@@ -48,7 +51,7 @@ const L=require('./lib');
       return {ok:title==='Ujian Expert'&&/8 teka-teki/.test(intro.body)&&/Soal 1 dari 8/.test(live1)&&/7 dari 8/.test(r.live)&&/Senior Programmer/.test(r.body)&&/Dua pulau|Titik simpan/.test(r.body)&&m.ex01===true&&/3 tahap baru lagi/.test(a.r0||'')&&/1 tahap baru lagi/.test(a.r1||'')&&a.r2===null,note:`${title} | ${live1} | ${r.live} | ${JSON.stringify(a)}`}; });
     await S.t('Q9','Ujian Expert ulang 8/8 → Expert Programmer, EX01 terbuka (EX02 terkunci), tombol “Ke EX01”',async()=>{ await open(p,'#menuTest3'); await take(p,'t3'); const r=await result(p); const goJ=await p.evaluate(()=>{ const e=document.querySelector('#testGoJ'); return e?e.textContent:''; }); await closeAny(p); const m=await menu(p);
       return {ok:/8 dari 8/.test(r.live)&&/Expert Programmer/.test(r.body)&&/Ke EX01 Pabrik Otomatis/.test(goJ)&&m.ex01===false&&m.ex02===true,note:`${r.live} | ${goJ} | ex01 terkunci=${m.ex01} ex02=${m.ex02}`}; });
-    await S.t('Q10','“Hapus progres” menghapus hasil Ujian Senior dan Ujian Expert; SE01 dan EX01 terkunci lagi',async()=>{ await p.evaluate(()=>document.querySelector('#btnMenu').click()); await L.sleep(60); await p.click('#progClear'); await p.click('#progClear'); await L.sleep(120); await closeAny(p);
+    await S.t('Q10','“Hapus progres” menghapus hasil Ujian Senior dan Ujian Expert; SE01 dan EX01 terkunci lagi',async()=>{ await L.openMenuTab(p,'__set__'); await p.click('#progClear'); await p.click('#progClear'); await L.sleep(120); await closeAny(p);
       const a=await p.evaluate(()=>{ const t=window.__t.tests(); return {t2:t.t2&&t.t2.percobaan.length,t3:t.t3&&t.t3.percobaan.length,raw:localStorage.getItem('kn_tes_v1')}; }); const m=await menu(p);
       return {ok:!a.t2&&!a.t3&&m.se01===true&&m.ex01===true&&m.t2.hidden&&m.t3.hidden,note:`${JSON.stringify(a).slice(0,120)} | se01=${m.se01} ex01=${m.ex01} sembunyi=${m.t2.hidden},${m.t3.hidden}`}; });
     await S.t('Q11','Tidak ada galat konsol',()=>({ok:errors.length===0,note:errors.join(' | ')}));
@@ -70,22 +73,21 @@ const L=require('./lib');
   // ---------- Gerbang Detak dan Gerbang Antrean lewat UI
   { const {page:p,ctx,errors}=await L.newPage(b,{locked:true,path:'/?benih=777777'});
     await S.t('E1','Menu menampilkan Gerbang Si Teka setelah EX03 dan EX06, terkunci sampai tahapnya selesai; selesai → terbuka tanpa mengunci tahap lain',async()=>{
-      const m0=await p.evaluate(()=>{ document.querySelector('#btnMenu').click(); const g=id=>{ const e=document.querySelector(`.gate-item[data-id="${id}"]`); return e?e.classList.contains('locked'):null; }; return {a:g('g_ex03'),b:g('g_ex06'),after3:document.querySelector('.gate-item[data-id="g_ex03"]').previousElementSibling.dataset.id,after6:document.querySelector('.gate-item[data-id="g_ex06"]').previousElementSibling.dataset.id}; });
-      await closeAny(p); await p.evaluate(()=>{ window.__t.markWin('ex03'); }); const m1=await p.evaluate(()=>{ document.querySelector('#btnMenu').click(); const g=id=>document.querySelector(`.gate-item[data-id="${id}"]`).classList.contains('locked'); return {a:g('g_ex03'),b:g('g_ex06'),ex04:window.__t.lockReason(window.__t.STAGES.find(s=>s.id==='ex04'))}; });
+      const m0=await p.evaluate(()=>{ document.querySelector('#btnMenu').click(); document.querySelector('#menuTabs .menu-tab[data-tab="Expert"]').click(); const g=id=>{ const e=document.querySelector(`.gate-item[data-id="${id}"]`); return e?e.classList.contains('locked'):null; }; return {a:g('g_ex03'),b:g('g_ex06'),after3:document.querySelector('.gate-item[data-id="g_ex03"]').previousElementSibling.dataset.id,after6:document.querySelector('.gate-item[data-id="g_ex06"]').previousElementSibling.dataset.id}; });
+      await closeAny(p); await p.evaluate(()=>{ window.__t.markWin('ex03'); }); const m1=await p.evaluate(()=>{ document.querySelector('#btnMenu').click(); document.querySelector('#menuTabs .menu-tab[data-tab="Expert"]').click(); const g=id=>document.querySelector(`.gate-item[data-id="${id}"]`).classList.contains('locked'); return {a:g('g_ex03'),b:g('g_ex06'),ex04:window.__t.lockReason(window.__t.STAGES.find(s=>s.id==='ex04'))}; });
       return {ok:m0.a===true&&m0.b===true&&m0.after3==='ex03'&&m0.after6==='ex06'&&m1.a===false&&m1.b===true,note:JSON.stringify([m0,m1])}; });
     await S.t('E2','Layar hasil EX03 menawarkan Gerbang Detak; EX06 menawarkan Gerbang Antrean; tahap lain tidak',async()=>{ await closeAny(p);
       const r=await p.evaluate(()=>{ const T=window.__t, o={}; for(const id of ['ex03','ex06','ex02']){ T.setStage(T.STAGES.find(s=>s.id===id)); T.showResult(3,100,true,true,1,3); o[id]=document.querySelector('#resGateRow').hidden?'':document.querySelector('#resGate').textContent; } return o; });
       return {ok:/Gerbang Si Teka/.test(r.ex03)&&/Gerbang Si Teka/.test(r.ex06)&&r.ex02==='',note:JSON.stringify(r)}; });
-    await S.t('E3','Semua 6 varian × 3 bentuk (Mudah, Sedang, Sulit) bisa dijawab benar lewat UI: bonus tercatat, gerbang terbuka',async()=>{ await closeAny(p); await p.evaluate(()=>{ window.__t.markWin('ex06'); });
-      const out=[]; for(const gid of ['g_ex03','g_ex06']) for(let v=0;v<3;v++) for(const lv of ['easy','medium','hard']){
-        const ok=await p.evaluate(async([gid,v,lv])=>{ const T=window.__t; T.setDiff(lv); delete T.getProgress().gerbang[gid]; T.openGate(gid,v); const r=T.getGateRun();
-          if(r.bentuk==='pilihan'){ const i=r.opsi.findIndex(o=>o.ok); document.querySelector(`#gateBody .t-opt[data-i="${i}"]`).click(); }
-          else { const need=r.q.jawab.split(''); for(const ch of need){ const i=r.ubin.findIndex((t,ix)=>t===ch&&!r.sel.includes(ix)); document.querySelector(`#gateBody .g-tile[data-i="${i}"]`).click(); } }
-          document.querySelector('#gateGo').click(); const g2=T.getGateRun(); return {ok:g2.selesai&&g2.ok&&T.getProgress().gerbang[gid].bonus===true&&!document.querySelector('#gateTitle').textContent.includes('undefined'),title:document.querySelector('#gateTitle').textContent,form:r.bentuk}; },[gid,v,lv]);
-        out.push(`${gid}/${v}/${lv}:${ok.ok}`); if(!ok.ok) out.push('!'+JSON.stringify(ok)); }
+    await S.t('E3','Semua 6 varian Gerbang Detak/Antrean bisa dijawab benar lewat UI: bonus tercatat, gerbang terbuka',async()=>{ await closeAny(p); await p.evaluate(()=>{ window.__t.markWin('ex06'); });
+      const out=[]; for(const gid of ['g_ex03','g_ex06']) for(let v=0;v<3;v++){
+        const ok=await p.evaluate(async([gid,v])=>{ const T=window.__t; delete T.getProgress().gerbang[gid]; T.openGate(gid,v); const r=T.getGateRun();
+          const i=r.opsi.findIndex(o=>o.ok); document.querySelector(`#gateBody .t-opt[data-i="${i}"]`).click();
+          document.querySelector('#gateGo').click(); const g2=T.getGateRun(); return {ok:g2.selesai&&g2.ok&&T.getProgress().gerbang[gid].bonus===true&&!document.querySelector('#gateTitle').textContent.includes('undefined'),title:document.querySelector('#gateTitle').textContent}; },[gid,v]);
+        out.push(`${gid}/${v}:${ok.ok}`); if(!ok.ok) out.push('!'+JSON.stringify(ok)); }
       return {ok:out.every(x=>!x.startsWith('!')&&!/:false/.test(x)),note:out.join(' ')}; });
     await S.t('E4','Gerbang Detak/Antrean: salah 3× → gerbang terbuka tanpa bonus, petunjuk muncul di kesalahan ke-2, penjelasan tampil, tahap berikut tidak terkunci',async()=>{
-      const r=await p.evaluate(()=>{ const T=window.__t; T.setDiff('medium'); delete T.getProgress().gerbang.g_ex03; T.openGate('g_ex03',0); const out={}; const wrong=()=>{ const g=T.getGateRun(); const i=g.opsi.findIndex((o,ix)=>!o.ok&&!g.mati.includes(ix)); document.querySelector(`#gateBody .t-opt[data-i="${i}"]`).click(); document.querySelector('#gateGo').click(); };
+      const r=await p.evaluate(()=>{ const T=window.__t; delete T.getProgress().gerbang.g_ex03; T.openGate('g_ex03',0); const out={}; const wrong=()=>{ const g=T.getGateRun(); const i=g.opsi.findIndex((o,ix)=>!o.ok&&!g.mati.includes(ix)); document.querySelector(`#gateBody .t-opt[data-i="${i}"]`).click(); document.querySelector('#gateGo').click(); };
         wrong(); out.h1=!!document.querySelector('#gateBody .g-hint'); wrong(); out.h2=!!document.querySelector('#gateBody .g-hint'); wrong(); const g=T.getGateRun(); out.sel=g.selesai; out.ok=g.ok; out.bonus=T.getProgress().gerbang.g_ex03.bonus; out.status=T.getProgress().gerbang.g_ex03.status; out.pen=/Jadi jawabannya/.test(document.querySelector('#gateBody').innerText); out.ex04=T.lockReason(T.STAGES.find(s=>s.id==='ex04')); return out; });
       return {ok:!r.h1&&r.h2&&r.sel&&!r.ok&&!r.bonus&&r.status==='terbuka'&&r.pen&&r.ex04===null,note:JSON.stringify(r)}; });
     await S.t('E5','Galat konsol: tidak ada',()=>({ok:errors.length===0,note:errors.join(' | ')}));

@@ -9,7 +9,7 @@
     "id": "MA04x",
     "desc": "MA04: pilihan bawaan “Ambil (terus mencari)” → pesan “berhentilah mencari”",
     "ok": true,
-    "note": "Berhasil untuk satu keadaan, tapi belum untuk keadaan lain (6 buku, mencari “Lutung”): Bukunya ada di rak nomor 3, tetapi Bit terus membuka sampai 6 buku."
+    "note": "Bukunya ada di rak nomor 3, tetapi Bit terus membuka sampai 6 buku. Setelah ketemu, berhentilah mencari."
   },
   {
     "id": "MA05",
@@ -45,7 +45,7 @@
     "id": "MA08x",
     "desc": "MA08: pakai tumpukan → pesan urutan dilayani salah",
     "ok": true,
-    "note": "Baru 2 dari 5 warga dilayani. Tidak apa-apa, coba lagi!"
+    "note": "Baru 1 dari 4 warga dilayani. Tidak apa-apa, coba lagi!"
   },
   {
     "id": "MA09",
@@ -57,7 +57,7 @@
     "id": "MA09v",
     "desc": "MA09: setelah dijalankan, setiap map di panel bertanda sudah dikunjungi",
     "ok": true,
-    "note": "{\"n\":5,\"seen\":5}"
+    "note": "{\"n\":7,\"seen\":7}"
   },
   {
     "id": "MA10",

@@ -7,7 +7,7 @@
       "limit": 7,
       "n": 3,
       "pal": true,
-      "palMax": 6
+      "palMax": 5
     },
     "mb05": {
       "ok": true,
@@ -52,7 +52,7 @@
       "limit": 8,
       "n": 3,
       "pal": true,
-      "palMax": 6
+      "palMax": 5
     },
     "mb10": {
       "ok": true,

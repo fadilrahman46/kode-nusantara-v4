@@ -45,17 +45,17 @@
     "id": "S05",
     "desc": "Papan penuh (8 kartu) bisa di-scroll dengan menggeser jari DI ATAS kartu",
     "ok": true,
-    "note": "papan 442px isi / 132px tampak; scrollTop setelah geser di atas kartu = 101 (kartu menangkap gestur sebagai seret karena touch-action:none)"
+    "note": "papan 442px isi / 134px tampak; scrollTop setelah geser di atas kartu = 232 (kartu menangkap gestur sebagai seret karena touch-action:none)"
   },
   {
     "id": "S06",
     "desc": "Papan bisa di-scroll dengan menggeser di kolom nomor (di luar kartu)",
     "ok": true,
-    "note": "scrollTop=101 — satu-satunya cara scroll, tidak intuitif bagi anak"
+    "note": "scrollTop=194 — satu-satunya cara scroll, tidak intuitif bagi anak"
   },
   {
     "id": "S07",
-    "desc": "Palet b8 Hard (4 kartu) muat seluruhnya di layar 360 px tanpa perlu scroll",
+    "desc": "Palet B03 (4 kartu) muat seluruhnya di layar 360 px tanpa perlu scroll",
     "ok": true,
     "note": "isi 340px / tampak 340px; kartu terpotong: -"
   },
@@ -69,6 +69,6 @@
     "id": "S09",
     "desc": "Pemilih nilai: tombol ≥ 44 px dan tombol \"Selesai\" terlihat tanpa scroll di 360×740",
     "ok": true,
-    "note": "{\"sheetH\":608,\"vh\":740,\"minBtn\":52,\"done\":true}"
+    "note": "{\"sheetH\":520,\"vh\":740,\"minBtn\":48,\"done\":true}"
   }
 ]

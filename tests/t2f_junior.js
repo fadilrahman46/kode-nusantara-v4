@@ -3,7 +3,7 @@
 const L=require('./lib'); const PART=+(process.env.PART||0);
 (async()=>{
   const b=await L.launch(); const S=L.suite('t2f_junior'+(PART?'_p'+PART:''));
-  async function open(p,id,seed,diff){ await L.openStage(p,id); if(diff){ await p.select('#diff',diff); await L.sleep(250); } if(seed!==undefined) await p.evaluate(s=>window.__t.showSeed(s),seed); await p.evaluate(()=>{ if(document.querySelector('#btnSpeed').textContent==='🐢') document.querySelector('#btnSpeed').click(); }); try{ await p.click('#bubbleClose'); }catch(e){} await L.sleep(100); }
+  async function open(p,id,seed){ await L.openStage(p,id); if(seed!==undefined) await p.evaluate(s=>window.__t.showSeed(s),seed); await p.evaluate(()=>{ if(document.querySelector('#btnSpeed').textContent==='🐢') document.querySelector('#btnSpeed').click(); }); try{ await p.click('#bubbleClose'); }catch(e){} await L.sleep(100); }
   const tap=async(p,t)=>{ await p.click(`#palette .card[data-type="${t}"]`); await L.sleep(50); };
   const types=p=>p.evaluate(()=>window.__t.getProgram().map(c=>c.type+(c.closed?'✓':'')).join(','));
   const clickCard=async(p,i)=>{ const r=await L.rect(p,'#boardList .card',i); await p.mouse.click(r.cx,r.cy); await L.sleep(80); };
@@ -24,7 +24,7 @@ const L=require('./lib'); const PART=+(process.env.PART||0);
   }
   if(!PART||PART===2){
     for(const sd of [0,1,2]) await S.t('J04-v'+sd,`J04 (keadaan ${sd}): Selama ada jalan di depan [Maju] → menang`,()=>W('',async p=>{ await open(p,'j04',sd); await tap(p,'selama'); await tap(p,'maju'); await L.runAndWait(p); const ok=await won(p); return {ok,note:ok?await title(p):await L.bubble(p)}; }));
-    await S.t('J04x','J04 Sedang: Ulangi 5 [Maju] menang di jalan 5 petak tetapi DITOLAK karena keadaan lain gagal',()=>W('',async p=>{ await open(p,'j04',1,'medium'); await p.evaluate(()=>window.__t.showSeed(1)); await tap(p,'ulangi'); await tap(p,'maju'); await L.pickChoice(p,0,[['Berapa kali','5']]); await L.runAndWait(p); const m=await L.bubble(p); return {ok:!(await won(p))&&/keadaan lain/.test(m),note:m.slice(0,150)}; }));
+    await S.t('J04x','J04: Ulangi 5 [Maju] menang di jalan 5 petak tetapi DITOLAK karena keadaan lain gagal',()=>W('',async p=>{ await open(p,'j04',1); await p.evaluate(()=>window.__t.setProgram([{id:'x1',type:'ulangi',n:5},{id:'x2',type:'maju'},{id:'x3',type:'akhir'}])); await L.runAndWait(p); const m=await L.bubble(p); return {ok:!(await won(p))&&/keadaan lain/.test(m),note:m.slice(0,150)}; }));
     for(const sd of [0,1,2,3]) await S.t('J05-v'+sd,`J05 (keadaan ${sd}): Selama TIDAK tembok DAN TIDAK lubang [Maju] lewat picker → menang`,()=>W('',async p=>{ await open(p,'j05',sd); await tap(p,'selama'); await tap(p,'maju'); await L.pickChoice(p,0,[['Awalan','TIDAK'],['Syarat','ada tembok di depan'],['Gabung','DAN'],['Awalan 2','TIDAK'],['Syarat 2','ada lubang di depan']]); const txt=(await L.boardCards(p))[0]; await L.runAndWait(p); const ok=await won(p); return {ok:ok&&/TIDAK ada tembok di depan DAN TIDAK ada lubang di depan/.test(txt),note:txt.replace(/\s+/g,' ').slice(0,90)+' | '+(ok?await title(p):await L.bubble(p))}; }));
     await S.t('J05x','J05: hanya “TIDAK ada tembok” → tercebur di keadaan berujung lubang (pesan gagal bermakna)',()=>W('',async p=>{ await open(p,'j05',2); await tap(p,'selama'); await tap(p,'maju'); await L.pickChoice(p,0,[['Awalan','TIDAK'],['Syarat','ada tembok di depan']]); await L.runAndWait(p); const m=await L.bubble(p); return {ok:!(await won(p))&&/air/.test(m),note:m}; }));
   }

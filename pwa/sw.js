@@ -2,11 +2,10 @@
    Ubah CACHE_VERSION setiap kali index.html atau aset berubah, supaya pemain menerima versi baru.
    Versi baru TIDAK mengambil alih otomatis: halaman menampilkan tombol "Muat ulang" di menu
    dan baru mengirim pesan SKIP_WAITING saat pemain menekannya (progres di tengah tahap tidak hilang). */
-const CACHE_VERSION = "kn-v26-2";
-const CORE = ["./", "index.html", "manifest.webmanifest",
+const CACHE_VERSION = "kn-v27-1";
+const CORE = ["./", "index.html", "manifest.webmanifest", "fonts/baloo2-latin.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png",
   "icons/apple-touch-icon.png", "icons/favicon-32.png"];
-const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 const NAV_TIMEOUT_MS = 4000;
 
 self.addEventListener("install", e => {
@@ -39,13 +38,6 @@ async function navigation(req) {
   }
 }
 
-async function staleWhileRevalidate(req) {
-  const c = await caches.open(CACHE_VERSION);
-  const hit = await c.match(req);
-  const net = fetch(req).then(res => { if (res && (res.ok || res.type === "opaque")) c.put(req, res.clone()); return res; }).catch(() => null);
-  return hit || (await net) || Response.error();
-}
-
 async function cacheFirst(req) {
   const c = await caches.open(CACHE_VERSION);
   const hit = await c.match(req);
@@ -60,6 +52,5 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (req.mode === "navigate" && url.origin === location.origin) { e.respondWith(navigation(req)); return; }
-  if (FONT_HOSTS.includes(url.hostname)) { e.respondWith(staleWhileRevalidate(req)); return; }
   if (url.origin === location.origin) { e.respondWith(cacheFirst(req).catch(() => caches.match(req).then(r => r || Response.error()))); }
 });

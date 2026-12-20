@@ -85,9 +85,9 @@
   },
   {
     "id": "M0",
-    "desc": "MA01: kartu Ulangi tidak ada di palet mana pun (Ulangi 2 [Ulangi 3 [Susun]] + Susun akan muat 6 kartu tanpa rekursi)",
+    "desc": "MA01: kartu Ulangi tidak ada di palet (Ulangi 2 [Ulangi 3 [Susun]] + Susun akan muat 6 kartu tanpa rekursi)",
     "ok": true,
-    "note": "[false,false,false]"
+    "note": "false"
   },
   {
     "id": "M1",

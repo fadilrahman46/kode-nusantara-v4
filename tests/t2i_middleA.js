@@ -23,6 +23,6 @@ const L=require('./lib');
     for(const t of ['mesin','maju','ulangi','susun']) await tap(p,t); await close(p,4); await tap(p,'atap'); await tap(p,'jika'); await close(p,7); await tap(p,'pakai');
     await L.pickChoice(p,2,[['Berapa kali','masukan']]); await L.pickChoice(p,6,[['Angka','1'],['Maka','Jalankan Mesin dengan masukan − 1']]); await L.pickChoice(p,8,[['Masukan','4']]);
     const ty=await types(p); return finish(p,{ok:ty==='mesin,maju,ulangi,susun,akhir✓,atap,jika,akhir✓,pakai',note:ty}); }));
-  await S.t('LOCK','Profil baru: MA01 terkunci sampai semua Junior selesai',async()=>{ const {page:p,ctx}=await L.newPage(b,{locked:true}); try{ await p.click('#btnMenu'); await L.sleep(100); const why=await p.evaluate(()=>(document.querySelector('.stage-item[data-id="ma01"] small')||{}).textContent||''); return {ok:/semua tahap Junior dulu \(kurang 14\)/.test(why),note:why}; } finally{ await ctx.close(); } });
+  await S.t('LOCK','Profil baru: MA01 terkunci sampai semua Junior selesai',async()=>{ const {page:p,ctx}=await L.newPage(b,{locked:true}); try{ await L.openMenuTab(p,'Middle A'); const why=await p.evaluate(()=>(document.querySelector('.stage-item[data-id="ma01"] small')||{}).textContent||''); return {ok:/semua tahap Junior dulu \(kurang 14\)/.test(why),note:why}; } finally{ await ctx.close(); } });
   S.save(); await b.close(); process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1)});

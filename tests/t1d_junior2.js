@@ -35,11 +35,11 @@ const L=require('./lib');
     for(const id of Object.keys(REF)){
       const st=T.STAGES.find(s=>s.id===id); T.setStage(st); const n=st.variants.length;
       const run=p=>{ const res=[]; for(let i=0;i<n;i++){ T.setSeed(i); const r=T.simulate(p,i); res.push({ok:r.ok,msg:r.msg||'',label:st.variants[i].label}); } return res; };
-      out.ref[id]={n,limit:st.limit,len:cnt(REF[id]),res:run(REF[id]),pal:['easy','medium','hard'].every(d=>REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette[d].includes(c.type)))};
+      out.ref[id]={n,limit:st.limit,len:cnt(REF[id]),res:run(REF[id]),pal:REF[id].filter(c=>c.type!=='akhir').every(c=>st.palette.includes(c.type))};
       out.neg[id]={}; for(const [k,p] of Object.entries(NEG[id])) out.neg[id][k]=run(p).map(x=>x.ok?'✓':'✗: '+x.msg.slice(0,70));
       if(id==='j11') continue;
       // BFS menurut biaya tanpa Mesin/Untuk setiap/Selama
-      const hard=st.palette.hard, boxes=Object.keys(st.boxLabels||{}), single=[];
+      const hard=st.palette, boxes=Object.keys(st.boxLabels||{}), single=[];
       for(const t of hard){
         if(['mesin','untuk','selama','pakai','keluar','ulangi'].includes(t)) continue;
         if(t==='isi'){ for(const bx of boxes) for(const v of (st.values||[])) if(v.t!=='hasil') single.push({type:'isi',box:bx,value:v}); }

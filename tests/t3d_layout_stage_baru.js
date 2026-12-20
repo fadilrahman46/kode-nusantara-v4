@@ -8,15 +8,15 @@ const IDS=(process.env.T3D_IDS||'s02,s03,s04,s05,s06,s07,s11,s12,s13,j01,j02,j03
     const b=await L.launch();
     try{
       const {page:p,ctx}=await L.newPage(b,{w,h,dpr:2,touch:true});
-      for(const id of IDS) for(const d of ['easy','medium','hard']){
-        await L.openStage(p,id); await p.select('#diff',d); await L.sleep(250); try{ await p.click('#bubbleClose'); }catch(e){} await L.sleep(100);
+      for(const id of IDS){
+        await L.openStage(p,id); try{ await p.click('#bubbleClose'); }catch(e){} await L.sleep(100);
         // tambah 3 kartu pertama dengan mengetuk
         for(let i=0;i<3;i++){ const r=await L.rect(p,'#palette .card',0); if(r) await p.touchscreen.tap(r.cx,r.cy); await L.sleep(80); }
         const m=await p.evaluate(()=>{ const R=s=>document.querySelector(s).getBoundingClientRect(); const run=R('#btnRun'), bd=R('#board'), wd=R('#worldWrap'), pal=R('#palette');
           const ctl=['#btnRun','#btnStep','#btnReset','#btnHint'].map(s=>{const r=R(s);return Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height;});
           return {vh:innerHeight,controlsFull:ctl.every(x=>x>=0.99),boardH:Math.round(bd.height),worldH:Math.round(wd.height),palH:Math.round(pal.height),runBottom:Math.round(run.bottom)}; });
-        out.push({vp:v,id,d,...m});
-        await S.t(`${v}-${id}-${d}`,`${v} ${id}/${d}: tombol kontrol terlihat penuh, dunia ≥ 150 px, papan ≥ 100 px`,()=>({ok:m.controlsFull&&m.worldH>=150&&m.boardH>=100,note:`kontrol ${m.runBottom}/${m.vh}; dunia ${m.worldH}; papan ${m.boardH}; palet ${m.palH}`}));
+        out.push({vp:v,id,...m});
+        await S.t(`${v}-${id}`,`${v} ${id}: tombol kontrol terlihat penuh, dunia ≥ 150 px, papan ≥ 100 px`,()=>({ok:m.controlsFull&&m.worldH>=150&&m.boardH>=100,note:`kontrol ${m.runBottom}/${m.vh}; dunia ${m.worldH}; papan ${m.boardH}; palet ${m.palH}`}));
       }
       await ctx.close();
     } finally { await b.close(); }

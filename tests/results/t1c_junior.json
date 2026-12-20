@@ -129,7 +129,7 @@
     "id": "F-j01",
     "desc": "j01: tanpa kartu wadah (Ulangi/Selama) tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "keadaan dijelajahi=8, solusi datar=null"
+    "note": "keadaan dijelajahi=2, solusi datar=null"
   },
   {
     "id": "F-j02",
@@ -141,25 +141,25 @@
     "id": "F-j03",
     "desc": "j03: tanpa kartu wadah (Ulangi/Selama) tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "keadaan dijelajahi=33, solusi datar=null"
+    "note": "keadaan dijelajahi=20, solusi datar=null"
   },
   {
     "id": "F-j04",
     "desc": "j04: tanpa kartu wadah (Ulangi/Selama) tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "keadaan dijelajahi=5, solusi datar=null"
+    "note": "keadaan dijelajahi=2, solusi datar=null"
   },
   {
     "id": "F-j05",
     "desc": "j05: tanpa kartu wadah (Ulangi/Selama) tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "keadaan dijelajahi=5, solusi datar=null"
+    "note": "keadaan dijelajahi=2, solusi datar=null"
   },
   {
     "id": "F-j06",
     "desc": "j06: tanpa kartu wadah (Ulangi/Selama) tidak ada program ≤ batas kartu yang lulus semua keadaan",
     "ok": true,
-    "note": "keadaan dijelajahi=313, solusi datar=null"
+    "note": "keadaan dijelajahi=169, solusi datar=null"
   },
   {
     "id": "M1",

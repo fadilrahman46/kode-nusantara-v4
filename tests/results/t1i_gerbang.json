@@ -193,25 +193,7 @@
   },
   {
     "id": "G3",
-    "desc": "Mudah dan Sedang: 4 pilihan, tepat satu benar, semua unik; Sedang memakai 3 pengecoh termirip, Mudah 3 terjauh",
-    "ok": true,
-    "note": "[]"
-  },
-  {
-    "id": "G4",
-    "desc": "Sulit: ubin memuat semua kepingan jawaban, ≤ 8 ubin, jawaban susunan benar diterima, kosong/salah ditolak",
-    "ok": true,
-    "note": "[]"
-  },
-  {
-    "id": "G4b",
-    "desc": "Sulit: urutan terbalik ditolak kecuali soal himpunan (bebasUrut)",
-    "ok": true,
-    "note": "[]"
-  },
-  {
-    "id": "G4c",
-    "desc": "Jawaban angka punya ≥ 2 ubin (jawaban 1 digit bisa ditebak dari 5 ubin)",
+    "desc": "4 pilihan, tepat satu benar, semua unik, memakai 3 pengecoh",
     "ok": true,
     "note": "[]"
   },
@@ -219,43 +201,43 @@
     "id": "R-A",
     "desc": "Benar di percobaan pertama: status benar, bonus, 0 salah",
     "ok": true,
-    "note": "{\"ok\":true,\"salah\":0,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":1,\"at\":\"2026-11-24\"},\"done\":true}"
+    "note": "{\"ok\":true,\"salah\":0,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":1,\"at\":\"2026-12-20\"},\"done\":true}"
   },
   {
     "id": "R-B",
     "desc": "Salah sekali: pilihan salah ditandai, petunjuk belum muncul, lalu benar → bonus",
     "ok": true,
-    "note": "{\"salah\":1,\"ok\":true,\"hint1\":false,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":1,\"buka\":1,\"at\":\"2026-11-24\"}}"
+    "note": "{\"salah\":1,\"ok\":true,\"hint1\":false,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":1,\"buka\":1,\"at\":\"2026-12-20\"}}"
   },
   {
     "id": "R-C",
     "desc": "Salah 2 kali: petunjuk Si Teka muncul, gerbang belum selesai, 2 pilihan tercoret; benar sesudahnya membuka gerbang TANPA bonus (bonus hanya bila salah ≤ 1)",
     "ok": true,
-    "note": "{\"hint2\":true,\"unfinished\":true,\"mati\":2,\"ok\":true,\"salah\":2,\"rec\":{\"status\":\"benar\",\"bonus\":false,\"salah\":2,\"buka\":1,\"at\":\"2026-11-24\"}}"
+    "note": "{\"hint2\":true,\"unfinished\":true,\"mati\":2,\"ok\":true,\"salah\":2,\"rec\":{\"status\":\"benar\",\"bonus\":false,\"salah\":2,\"buka\":1,\"at\":\"2026-12-20\"}}"
   },
   {
     "id": "R-C2",
     "desc": "Terjawab tanpa bonus lalu mencoba lagi dari menu dan benar di percobaan pertama → bonus didapat",
     "ok": true,
-    "note": "{\"vNext\":1,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":2,\"at\":\"2026-11-24\"}}"
+    "note": "{\"vNext\":0,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":2,\"at\":\"2026-12-20\"}}"
   },
   {
     "id": "R-D",
     "desc": "Salah 3 kali: gerbang terbuka, jawaban ditampilkan, TANPA bonus, ada tombol Lanjut",
     "ok": true,
-    "note": "{\"selesai\":true,\"ok\":false,\"salah\":3,\"rec\":{\"status\":\"terbuka\",\"bonus\":false,\"salah\":3,\"buka\":1,\"at\":\"2026-11-24\"},\"fb\":\"Jawabannya: makan() dan terbang()\",\"msg\":true,\"btn\":true}"
+    "note": "{\"selesai\":true,\"ok\":false,\"salah\":3,\"rec\":{\"status\":\"terbuka\",\"bonus\":false,\"salah\":3,\"buka\":1,\"at\":\"2026-12-20\"},\"fb\":\"Jawabannya: Tidak bisa, kambing bukan Burung\",\"msg\":true,\"btn\":true}"
   },
   {
     "id": "R-E",
     "desc": "Kembali untuk bonus: soal berbeda dari yang pertama; menang → status benar dan bonus",
     "ok": true,
-    "note": "{\"v0\":0,\"v1\":1,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":2,\"at\":\"2026-11-24\"}}"
+    "note": "{\"v0\":1,\"v1\":2,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":0,\"buka\":2,\"at\":\"2026-12-20\"}}"
   },
   {
     "id": "R-E2",
     "desc": "Percobaan ulang yang gagal tidak menurunkan status maupun bonus yang sudah diperoleh",
     "ok": true,
-    "note": "{\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":3,\"buka\":3,\"at\":\"2026-11-24\"}}"
+    "note": "{\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":3,\"buka\":3,\"at\":\"2026-12-20\"}}"
   },
   {
     "id": "R-F",
@@ -265,21 +247,9 @@
   },
   {
     "id": "R-G",
-    "desc": "Setiap hasil gerbang tercatat di catatan uji (gerbang, hasil, jumlah salah, bentuk)",
+    "desc": "Setiap hasil gerbang tercatat di catatan uji (gerbang, hasil, jumlah salah)",
     "ok": true,
-    "note": "[{\"g\":\"g_ma03\",\"h\":\"benar\",\"s\":0,\"b\":\"pilihan\"},{\"g\":\"g_ma06\",\"h\":\"benar\",\"s\":1,\"b\":\"pilihan\"},{\"g\":\"g_mb03\",\"h\":\"benar\",\"s\":2,\"b\":\"pilihan\"}]"
-  },
-  {
-    "id": "R-H",
-    "desc": "Sulit: bentuk ubin; susunan salah dikosongkan dan dihitung salah; susunan benar → bonus",
-    "ok": true,
-    "note": "{\"bentuk\":\"ubin\",\"afterWrong\":{\"salah\":1,\"sel\":0},\"ok\":true,\"salah\":1,\"rec\":{\"status\":\"benar\",\"bonus\":true,\"salah\":1,\"buka\":1,\"at\":\"2026-11-24\"}}"
-  },
-  {
-    "id": "R-I",
-    "desc": "Sulit: 3 susunan salah → terbuka tanpa bonus (sama dengan pilihan ganda)",
-    "ok": true,
-    "note": "{\"selesai\":true,\"ok\":false,\"salah\":3,\"rec\":{\"status\":\"terbuka\",\"bonus\":false,\"salah\":3,\"buka\":1,\"at\":\"2026-11-24\"}}"
+    "note": "[{\"g\":\"g_ma03\",\"h\":\"benar\",\"s\":0},{\"g\":\"g_ma06\",\"h\":\"benar\",\"s\":1},{\"g\":\"g_mb03\",\"h\":\"benar\",\"s\":2}]"
   },
   {
     "id": "ERR",

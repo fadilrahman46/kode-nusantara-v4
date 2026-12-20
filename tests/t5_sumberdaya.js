@@ -1,5 +1,5 @@
 // T5 — Sumber daya GPU/memori, ketahanan (storage ditolak, CDN gagal, iframe tersandbox), resize.
-const L=require('./lib'); const fs=require('fs');
+const L=require('./lib'); const fs=require('fs'); const path=require('path');
 (async()=>{
   const b=await L.launch(); const S=L.suite('t5_sumberdaya'); const data={};
   const mem=p=>p.evaluate(()=>({g:__r.info.memory.geometries,t:__r.info.memory.textures,heap:performance.memory?performance.memory.usedJSHeapSize:null}));
@@ -56,9 +56,9 @@ const L=require('./lib'); const fs=require('fs');
   await c.ctx.close();
 
   // R08 bobot halaman
-  const html=fs.statSync(__dirname+'/../kode-nusantara-prototipe.html').size, three=0; // Three.js kini di dalam HTML
-  data.weight={html,three};
-  await S.t('R08','Bobot unduhan awal (HTML + Three.js r128) < 8 MB',()=>({ok:html+three<8e6,note:`satu berkas HTML (termasuk Three.js) = ${(html/1048576).toFixed(2)} MB; font web opsional`}));
+  const html=fs.statSync(path.resolve(__dirname,'../pwa/index.html')).size, font=fs.statSync(path.resolve(__dirname,'../pwa/fonts/baloo2-latin.woff2')).size;
+  data.weight={html,font};
+  await S.t('R08','Bobot unduhan awal (HTML + Three.js r128 + Baloo 2) < 8 MB',()=>({ok:html+font<8e6,note:`HTML (termasuk Three.js) = ${(html/1048576).toFixed(2)} MB + font Baloo 2 = ${(font/1024).toFixed(1)} KB`}));
   fs.writeFileSync(__dirname+'/results/t5_data.json',JSON.stringify(data,null,2));
   S.save(); await b.close(); process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1)});

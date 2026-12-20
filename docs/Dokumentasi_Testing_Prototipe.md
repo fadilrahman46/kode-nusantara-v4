@@ -1315,3 +1315,26 @@ Laporan lengkap per modul ada di Claude Docs: *Laporan Pengujian Kode Nusantara 
 **Uji baru `t8_vercel.js`: 17 kasus, semuanya lulus** (A konfigurasi dan struktur repo 7; B header per jalur 5; C PWA tetap hidup di bawah header itu, termasuk luring dan tidak ada respons "redirected" di cache, 4; D konfigurasi akar repo 1). Pengujian MENIRUKAN penerapan `headers` memakai path-to-regexp pada server statis lokal.
 
 **Belum teruji / batasan.** Belum ada deploy sungguhan ke Vercel (tidak ada akun/akses jaringan dari lingkungan ini): perilaku asli Vercel (urutan penggabungan header, Deployment Protection pada alamat pratinjau, penanganan `.webmanifest`) belum terbukti. Tidak ada CSP; ditambahkan nanti hanya setelah diuji karena game memakai skrip inline dan Google Fonts. Skema `$schema` tidak divalidasi terhadap skema resmi (tanpa akses). Regresi penuh tidak dijalankan ulang (game tidak berubah sejak v24; hasil v24 tetap berlaku).
+
+---
+
+## 35. Aplikasi v25 sampai v27: orientasi mendatar, penghapusan tingkat kesulitan, tema tampilan, font lokal, APK luring, dan regresi penuh (20 Desember 2026)
+
+### 35.1 Perubahan utama v25 sampai v27
+- **Orientasi mendatar & layar penuh (v25-v26):** Pembuka, pemilihan profil, dan arena permainan memakai orientasi mendatar (`landscape` di `manifest.webmanifest`, `sensorLandscape` di `AndroidManifest.xml`), dengan mode layar penuh dan menu 3 tab (`Peta`, `Ujian`, `Pengaturan`).
+- **Penghapusan tingkat kesulitan (v27):** Seluruh kode, CSS, dan state `Easy`/`Medium`/`Hard` dihapus; 63 tahap (`Beginner` sampai `Expert`), 6 Gerbang Si Teka, serta aturan bintang berjalan dalam satu mode terpadu.
+- **Tema tampilan & kontras (v27):** Pemilih tema (`Ikuti perangkat`, `Terang`, `Gelap`, disimpan di `kn_tema`) ditambahkan ke tab Pengaturan, disertai perbaikan kontras WCAG AA pada mode gelap dan terang (`--star-ink`, `--focus`, `--ic-ink`, `--danger`, `#treeView`, `.lbl3d`).
+- **Font lokal & penghentian CDN (v27):** Font variabel `Baloo 2` (`pwa/fonts/baloo2-latin.woff2`, 33.188 byte) disematkan lokal dan masuk ke cache inti `pwa/sw.js` (`kn-v27-1`), tanpa permintaan ke Google Fonts.
+- **Aksesibilitas, sentuh, & WebGL (v27):** Target sentuh minimal 44x44 px pada ponsel mendatar, kartu papan bersemantik tombol dengan pengurutan lewat `Alt+ArrowUp`/`Alt+ArrowDown`, penguncian serta pengembalian fokus modal, tombol Jeda pada cutscene pembuka dan penghormatan `prefers-reduced-motion`, pelindung `try/catch` `WebGLRenderer`, render-on-demand Three.js, serta dukungan tombol Kembali Android untuk menutup modal.
+- **Satu sumber & sinkronisasi Android (v27):** `scripts/sync-build.js` menyalin `pwa/` ke `game/` dan `android/www/` (`SHA-256: 65689f00267bab481e238ed2231a12a155d34b73a9c6efc39825eb7f23dd001c`). `android.permission.INTERNET` dihapus dari `AndroidManifest.xml`, metadata Android diperbarui (`android/package.json` `0.27.0`, `build.gradle` `versionCode 2` / `versionName "1.27.0"`), paket Capacitor 8.6.2 dipasang, dan `capacitor sync android` dijalankan.
+
+### 35.2 Hasil eksekusi ulang seluruh suite uji pada v27
+Seluruh 42 suite uji di `tests/` dimigrasi agar selaras dengan antarmuka v27 dan dijalankan ulang terhadap berkas v27 (`SHA-256: 65689f00267bab481e238ed2231a12a155d34b73a9c6efc39825eb7f23dd001c`):
+- **Total:** **42/42 suite lulus** (`1.026` kasus `PASS`, `0` `FAIL`, `9` `INFO` pada 41 berkas JSON hasil uji di `tests/results/` ditambah `t3e_kontras_expert.js` `10/10` lulus).
+- **Catatan penurunan jumlah butir `t3d_layout_stage_baru.js`:** Jumlah butir per ukuran layar turun dari 189 menjadi 63 karena penghapusan 3 tingkat kesulitan per tahap (`63 tahap x 1 mode`), bukan pengurangan cakupan tahap.
+- **Vercel & PWA (`t8_vercel.js`):** `17/17` lulus (header ditiru lokal dengan `path-to-regexp`, termasuk verifikasi `.vercelignore` dan `fonts/baloo2-latin.woff2`).
+
+### 35.3 Keterbatasan dan yang belum teruji
+- Build APK melalui Android SDK/Gradle dan pemasangan pada HP fisik nyata belum dijalankan dari lingkungan ini.
+- Deploy langsung ke server produksi Vercel sungguhan belum dijalankan (baru diverifikasi dengan simulator header lokal `t8_vercel.js`).
+- Playtest bersama siswa nyata (SD kelas 4 sampai SMA) dan uji pembaca layar sungguhan belum dijalankan.

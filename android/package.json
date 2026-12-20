@@ -1,8 +1,8 @@
 {
   "name": "kode-nusantara-android",
-  "version": "0.22.0",
+  "version": "0.27.0",
   "private": true,
-  "description": "Pembungkus Android (Capacitor) untuk game Kode Nusantara v22",
+  "description": "Pembungkus Android (Capacitor) untuk game Kode Nusantara v27",
   "scripts": {
     "sync": "cap sync android",
     "apk:debug": "cap sync android && cd android && ./gradlew assembleDebug"

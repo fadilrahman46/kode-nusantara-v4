@@ -1,8 +1,8 @@
 [
   {
     "id": "A1",
-    "desc": "Manifest berisi bidang wajib installability (name, start_url, display standalone, ikon 192 dan 512)",
-    "ok": false,
+    "desc": "Manifest berisi bidang wajib installability (name, start_url, display standalone/fullscreen, ikon 192 dan 512)",
+    "ok": true,
     "note": "display=fullscreen start=./index.html"
   },
   {
@@ -57,7 +57,7 @@
     "id": "B4",
     "desc": "Cache terpasang berisi halaman, manifest, dan semua ikon inti",
     "ok": true,
-    "note": "cache=kn-v26-1 isi=11 berkas"
+    "note": "cache=kn-v27-1 isi=10 berkas"
   },
   {
     "id": "B5",
@@ -99,7 +99,7 @@
     "id": "D2",
     "desc": "Versi baru TIDAK mengambil alih sendiri: halaman tidak dimuat ulang dan masih versi lama",
     "ok": true,
-    "note": "cache=kn-v26-1,kn-v23-2"
+    "note": "cache=kn-v27-1,kn-v23-2"
   },
   {
     "id": "D3",

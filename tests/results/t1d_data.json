@@ -264,44 +264,44 @@
   "flat": {
     "j07": {
       "found": null,
-      "explored": 6926,
-      "atoms": 12,
+      "explored": 824,
+      "atoms": 3,
       "capped": false
     },
     "j08": {
       "found": null,
-      "explored": 11031,
-      "atoms": 16,
+      "explored": 2767,
+      "atoms": 12,
       "capped": false
     },
     "j09": {
       "found": null,
-      "explored": 9907,
-      "atoms": 48,
+      "explored": 124,
+      "atoms": 12,
       "capped": false
     },
     "j10": {
       "found": null,
-      "explored": 59126,
-      "atoms": 21,
+      "explored": 40206,
+      "atoms": 18,
       "capped": false
     },
     "j12": {
       "found": null,
       "explored": 0,
-      "atoms": 30,
+      "atoms": 2,
       "capped": false
     },
     "j13": {
       "found": null,
-      "explored": 25,
-      "atoms": 56,
+      "explored": 11,
+      "atoms": 14,
       "capped": false
     },
     "j14": {
       "found": null,
-      "explored": 1258,
-      "atoms": 54,
+      "explored": 191,
+      "atoms": 16,
       "capped": false
     }
   },

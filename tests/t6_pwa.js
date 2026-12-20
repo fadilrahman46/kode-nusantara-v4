@@ -1,9 +1,9 @@
 // T6 — PWA (v23): manifest, ikon, service worker, luring offline, alur pembaruan, tombol pasang, penjaga (guard).
 // Menyajikan folder ../kode-nusantara-pwa lewat server HTTP lokal (127.0.0.1 dianggap konteks aman oleh Chromium).
 // "Offline" = server benar-benar dimatikan (bukan emulasi jaringan), sehingga fetch milik service worker ikut gagal.
-const L=require('./lib'),fs=require('fs'),path=require('path'),http=require('http'),os=require('os');
-const DIST=process.env.DIST||path.resolve(__dirname,'../kode-nusantara-pwa');
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webmanifest':'application/manifest+json','.png':'image/png','.json':'application/json'};
+const L=require('./lib'),fs=require('fs'),path=require('path'),http=require('http'),os=require('os'),{pathToFileURL}=require('url');
+const DIST=process.env.DIST||path.resolve(__dirname,'../pwa');
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2','.json':'application/json'};
 let cur=DIST, server=null, PORT=0;
 const handler=(q,s)=>{ const u=decodeURIComponent(q.url.split('?')[0]); let f=path.join(cur,u==='/'?'index.html':u);
   if(!f.startsWith(cur)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){ s.statusCode=404; return s.end('nf'); }
@@ -32,7 +32,7 @@ async function fresh(b,{wd=false,pre}={}){ const ctx=await b.createBrowserContex
   // ---- A. berkas statis
   const man=JSON.parse(fs.readFileSync(path.join(DIST,'manifest.webmanifest'),'utf8'));
   const pngSize=f=>{ const x=fs.readFileSync(path.join(DIST,f)); return x.readUInt32BE(16)+'x'+x.readUInt32BE(20); };
-  await S.t('A1','Manifest berisi bidang wajib installability (name, start_url, display standalone, ikon 192 dan 512)',()=>{ const sz=man.icons.map(i=>i.sizes); return {ok:!!man.name&&!!man.short_name&&man.display==='standalone'&&!!man.start_url&&sz.includes('192x192')&&sz.includes('512x512'),note:`display=${man.display} start=${man.start_url}`}; });
+  await S.t('A1','Manifest berisi bidang wajib installability (name, start_url, display standalone/fullscreen, ikon 192 dan 512)',()=>{ const sz=man.icons.map(i=>i.sizes); return {ok:!!man.name&&!!man.short_name&&['standalone','fullscreen'].includes(man.display)&&!!man.start_url&&sz.includes('192x192')&&sz.includes('512x512'),note:`display=${man.display} start=${man.start_url}`}; });
   await S.t('A2','Setiap ikon di manifest ada, berformat PNG, dan ukuran berkas sama dengan yang dinyatakan',()=>{ const bad=man.icons.filter(i=>!fs.existsSync(path.join(DIST,i.src))||pngSize(i.src)!==i.sizes); return {ok:bad.length===0,note:bad.map(i=>i.src).join(',')||man.icons.length+' ikon cocok'}; });
   await S.t('A3','Ada ikon "maskable" 512 dan "any" 512 (bukan satu ikon dengan purpose gabungan)',()=>({ok:man.icons.some(i=>i.purpose==='maskable'&&i.sizes==='512x512')&&man.icons.some(i=>i.purpose==='any'&&i.sizes==='512x512')}));
   await S.t('A4','Ikon maskable: inti gambar berada di zona aman 80% (piksel sudut berwarna latar navy polos)',async()=>{ // periksa piksel di 4 sudut = latar
@@ -52,7 +52,7 @@ async function fresh(b,{wd=false,pre}={}){ const ctx=await b.createBrowserContex
     await S.t('B2','Manifest dan ikon bisa diambil dari server (200, tipe konten benar)',async()=>{ const r=await p.evaluate(async()=>{ const m=await fetch('manifest.webmanifest'); const i=await fetch('icons/icon-512.png'); return {m:m.status,mt:m.headers.get('content-type'),i:i.status,it:i.headers.get('content-type')}; }); return {ok:r.m===200&&/manifest\+json/.test(r.mt)&&r.i===200&&r.it==='image/png',note:JSON.stringify(r)}; });
     await S.t('B3','Service worker terdaftar, aktif, dan mengendalikan halaman setelah muat ulang',async()=>{ await p.waitForFunction('navigator.serviceWorker.getRegistration().then(r=>!!(r&&r.active))',{timeout:15000}); await p.reload({waitUntil:'load'}); await ready(p); const c=await p.evaluate(()=>!!navigator.serviceWorker.controller); return {ok:c}; });
     await S.t('B4','Cache terpasang berisi halaman, manifest, dan semua ikon inti',async()=>{ const r=await p.evaluate(async()=>{ const k=(await caches.keys()).filter(x=>x.startsWith('kn-')); const c=await caches.open(k[0]); const u=(await c.keys()).map(x=>new URL(x.url).pathname); return {k,u}; });
-      const need=['/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/maskable-512.png','/icons/apple-touch-icon.png'];
+      const need=['/index.html','/manifest.webmanifest','/fonts/baloo2-latin.woff2','/icons/icon-192.png','/icons/icon-512.png','/icons/maskable-512.png','/icons/apple-touch-icon.png'];
       return {ok:r.k.length===1&&need.every(n=>r.u.includes(n)),note:`cache=${r.k} isi=${r.u.length} berkas`}; });
     await S.t('B5','Menu: blok PWA tersembunyi saat tidak ada prompt pasang (desktop biasa, tidak ada baris kosong)',()=>p.evaluate(()=>({ok:document.querySelector('#menuPwa').hidden&&document.querySelector('#menuPwa').getBoundingClientRect().height===0})));
 
@@ -104,7 +104,7 @@ async function fresh(b,{wd=false,pre}={}){ const ctx=await b.createBrowserContex
     await S.t('F2','Di dalam Capacitor (APK): service worker TIDAK didaftarkan dan menu PWA tersembunyi',async()=>({ok:(await sws(c.page))===0&&await c.page.evaluate(()=>document.querySelector('#menuPwa').hidden)})); await c.ctx.close();
     const w=await fresh(b,{pre:()=>{ Object.defineProperty(navigator,'userAgent',{get:()=>'Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}); }}); await w.page.goto(base()+'/',{waitUntil:'load'}); await ready(w.page); await L.sleep(1200);
     await S.t('F3','Di Android WebView (UA "; wv)"): service worker TIDAK didaftarkan',async()=>({ok:(await sws(w.page))===0})); await w.ctx.close();
-    const f=await fresh(b); await f.page.goto('file://'+path.join(DIST,'index.html'),{waitUntil:'load'}); await ready(f.page); await L.sleep(800);
+    const f=await fresh(b); await f.page.goto(pathToFileURL(path.join(DIST,'index.html')).href,{waitUntil:'load'}); await ready(f.page); await L.sleep(800);
     await S.t('F4','Dibuka sebagai berkas lokal (file://): game tetap jalan dan tanpa galat konsol',async()=>({ok:f.errors.length===0&&await f.page.evaluate(()=>!!document.querySelector('canvas')),note:f.errors.join('|')})); await f.ctx.close(); }
 
   await down(); await b.close(); S.save(); process.exit(0);

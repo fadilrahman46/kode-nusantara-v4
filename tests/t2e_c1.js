@@ -6,10 +6,10 @@ const L=require('./lib');
   const sel=async(p,id)=>{ await L.openStage(p,id); await p.evaluate(()=>{ if(document.querySelector('#btnSpeed').textContent==='🐢') document.querySelector('#btnSpeed').click(); }); try{ await p.click('#bubbleClose'); }catch(e){} await L.sleep(100); };
   const tap=async(p,t)=>{ await p.click(`#palette .card[data-type="${t}"]`); await L.sleep(40); };
   let c=await fresh(), p=c.page; await sel(p,'s02');
-  await S.t('G1a','Pemilih tingkat berlabel Mudah / Sedang / Sulit (nilai internal easy/medium/hard tetap)',async()=>{ const o=await p.evaluate(()=>[...document.querySelectorAll('#diff option')].map(x=>x.value+'='+x.textContent)); return {ok:o.join(',')==='easy=Mudah,medium=Sedang,hard=Sulit',note:o.join(',')}; });
-  await S.t('G1b','Tombol bantuan berlabel “Petunjuk”, menu berlabel “Pilih tahap”; tidak ada kata Hint/Stage/Easy/Medium/Hard di antarmuka terlihat',async()=>{
+  await S.t('G1a','Pemilih tingkat kesulitan dihapus; tab Pengaturan menyediakan pemilih tema Terang/Gelap/Ikuti perangkat',async()=>{ const o=await p.evaluate(()=>{ document.querySelector('#btnMenu').click(); document.querySelector('#menuTabs .menu-tab[data-tab="__set__"]').click(); const hasDiff=!!document.querySelector('#diff'); const th=[...document.querySelectorAll('#themeOpts button')].map(x=>x.textContent.trim()).join(','); document.querySelector('#ovMenu [data-close]').click(); return {hasDiff,th}; }); return {ok:!o.hasDiff&&o.th==='Ikuti perangkat,Terang,Gelap',note:JSON.stringify(o)}; });
+  await S.t('G1b','Tombol bantuan berlabel “Petunjuk”, menu berlabel “Peta & Menu”; tidak ada kata Hint/Stage/Easy/Medium/Hard di antarmuka terlihat',async()=>{
     const t=await p.evaluate(()=>{ document.querySelector('#btnMenu').click(); const txt=document.body.innerText; document.querySelector('#ovMenu [data-close]')&&document.querySelector('#ovMenu [data-close]').click(); return {hint:document.querySelector('#btnHint').textContent.trim(),menu:document.querySelector('#btnMenu').textContent.trim(),eng:(txt.match(/\b(Hint|Stage|Easy|Medium|Hard)\b/g)||[])}; });
-    return {ok:/Petunjuk/.test(t.hint)&&/Pilih tahap/.test(t.menu)&&t.eng.length===0,note:JSON.stringify(t)}; });
+    return {ok:/Petunjuk/.test(t.hint)&&/Peta & Menu/.test(t.menu)&&t.eng.length===0,note:JSON.stringify(t)}; });
   await S.t('G3','Pesan gagal diakhiri “Tidak apa-apa, coba lagi!” (B02 tanpa belok → menabrak)',async()=>{ for(const t of ['maju','maju','maju','maju','maju','maju']) await tap(p,t); await L.runAndWait(p); const m=await L.bubble(p); return {ok:/Tidak apa-apa, coba lagi!/.test(m)&&/air|tembok|Duk|Awas|kurang/i.test(m),note:m}; });
   await c.ctx.close();
   // F16: waktu & tampilan modal

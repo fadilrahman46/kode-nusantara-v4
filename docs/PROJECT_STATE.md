@@ -2,16 +2,16 @@
 
 > Lampirkan ulang file ini di awal percakapan baru agar pekerjaan bisa dilanjutkan.
 
-**Project title:** Kode Nusantara (working title) — game edukasi logika pemrograman & sistem
-**Last updated:** 2026-11-12
-**Current phase:** 2 Pre-Production (prototipe v3 + perangkat playtest siap; menunggu playtest nyata untuk go/no-go)
+**Project title:** Kode Nusantara (working title): game edukasi logika pemrograman & sistem
+**Last updated:** 2026-12-20
+**Current phase:** 2 Pre-Production lanjut: aplikasi lengkap v27 (63 tahap Beginner sampai Expert, PWA luring + proyek Android Capacitor tersinkron, 42/42 suite regresi otomatis lulus; menunggu playtest nyata dan uji APK di HP fisik)
 
 ## Concept snapshot
 - Genre: Puzzle + riddle dengan kerangka RPG (stage, misi, NPC)
-- Platform: Web (Three.js), laptop/Chromebook + browser HP
-- Target audience: Pelajar **SD kelas 4** – SMA (MVP: SD kelas 4 – SMP)
+- Platform: Web PWA luring (`pwa/index.html`) dan pembungkus Android Capacitor 8.6.2 (`sensorLandscape`, tanpa izin `INTERNET`), laptop/Chromebook + HP lanskap
+- Target audience: Pelajar **SD kelas 4** - SMA (MVP: SD kelas 4 - SMP)
 - Fokus: logika pemrograman & sistem, tidak terikat bahasa
-- Tech stack: TypeScript + Vite, Three.js, interpreter kartu buatan sendiri, localStorage
+- Tech stack: Berkas tunggal HTML/CSS/JS dengan Three.js r128 dan font `Baloo 2` (`baloo2-latin.woff2`) tertanam lokal, interpreter kartu buatan sendiri, `localStorage` per profil lokal (migrasi ke repo TypeScript + Vite belum dilakukan)
 - Team size / scope: **solo developer, tanpa deadline eksternal**
 
 ## Decisions locked in
@@ -27,7 +27,7 @@
 - Riddle gerbang anti-blokir: 3 kali salah → gerbang terbuka tanpa bonus misi
 - Hint tingkat 1 (riddle) selalu gratis; tombol Langkah ada di semua tingkat (Hard: pengali turun ke ×1.75)
 - Kriteria bintang per stage; stage acak dinilai terhadap semua seed
-- Easy / Medium / Hard di setiap mode
+- Tingkat kesulitan (Easy / Medium / Hard) dihapus pada v25 sampai v27 dan disatukan menjadi satu mode terpadu per tahap; orientasi ponsel dikunci mendatar (`landscape` / `sensorLandscape`); opsi tema tampilan (`Ikuti perangkat` / `Terang` / `Gelap`) tersedia di Pengaturan; font `Baloo 2` disematkan lokal dan izin `INTERNET` dilepas dari APK Android
 - Rilis publik
 
 ## Open questions / unresolved
@@ -147,6 +147,16 @@
 2. Senior SE01–SE03 dan SE04 (spike Mesin Waktu) bisa dibangun di mesin kartu sekarang; Gerbang Si Teka Beginner/Junior (data saja); Placement Test 2
 2. Middle A (10) → Middle B (10) → Senior (10) → Expert (10). Senior/Expert butuh model keadaan non-grid (Kurikulum §6); solver kelayakannya belum ada
 
+## Pembaruan 20 Des 2026: v25 sampai v27 (antarmuka lanskap, penghapusan tingkat kesulitan, tema tampilan, font lokal, APK luring, dan regresi penuh)
+- **v25 dan v26:** Tata letak pembuka, masuk profil, dan permainan dialihkan ke orientasi mendatar (`landscape`) dengan mode layar penuh (`fullscreen`) di perangkat bergerak; menu dirombak menjadi 3 tab (`Peta`, `Ujian`, `Pengaturan`) dengan bilah pemilih tingkat; pemilih tingkat kesulitan dilepas dari antarmuka.
+- **v27:**
+  - Penghapusan menyeluruh sisa kode, CSS, dan state tingkat kesulitan (63 tahap, 6 Gerbang Si Teka, serta aturan bintang kini berjalan dalam satu mode terpadu).
+  - Pemilih Tema Tampilan (`Ikuti perangkat`, `Terang`, `Gelap`, kunci `kn_tema`) di tab Pengaturan beserta perbaikan kontras WCAG AA mode gelap dan terang (`--star-ink`, `--focus`, `--ic-ink`, `--danger`, `#treeView`, `.lbl3d`).
+  - Penyematan font variabel lokal `Baloo 2` (`pwa/fonts/baloo2-latin.woff2`, 33.188 byte) di dalam cache inti `pwa/sw.js` (`kn-v27-1`), menghentikan pemanggilan Google Fonts eksternal.
+  - Pengerasan aksesibilitas, ukuran sentuh, dan performa: target sentuh minimal 44x44 px pada ponsel mendatar, semantik tombol kartu papan dan pemindahan urutan kartu lewat papan ketik (`Alt+ArrowUp` / `Alt+ArrowDown`), penguncian serta pengembalian fokus modal, tombol Jeda/Lanjut pada cutscene pembuka dan penghormatan `prefers-reduced-motion`, pelindung `try/catch` WebGL + render-on-demand Three.js, toleransi penutupan overlay layar penuh (`#ovFs`), serta penanganan tombol Kembali Android untuk menutup modal terbuka.
+  - Skrip sinkronisasi satu sumber `scripts/sync-build.js` (`pwa/` ke `game/` dan `android/www/`, hash SHA-256 `65689f00267bab48...`), penghapusan `android.permission.INTERNET` dari `AndroidManifest.xml`, pembaruan metadata Android (`package.json` `0.27.0`, `build.gradle` `versionCode 2` / `versionName "1.27.0"`), pemasangan paket Capacitor 8.6.2, dan `capacitor sync android` ke `android/android/app/src/main/assets/public/`.
+  - Migrasi dan eksekusi ulang seluruh 42 suite uji di `tests/` pada v27: 42/42 suite lulus (`1.026` kasus `PASS`, `0` `FAIL`, `9` `INFO` di 41 berkas JSON hasil uji + `t3e_kontras_expert.js` 10/10 lulus).
+
 ## Deliverable log
 - Game_Concept_Brief.md v0.2 → diberi tanda ARSIP
 - Placement_Test_Design.md v0.1 → digantikan
@@ -177,3 +187,5 @@
 - Prototipe v23: PWA (manifest, service worker, ikon, tombol pasang, pembaruan manual) di `kode-nusantara-pwa/` + t6_pwa 30/30; Android www diperbarui ke v23; regresi penuh belum diulang (22 November 2026); Dokumentasi_Testing §32
 - Prototipe v24: cutscene pembuka otomatis (4 adegan, lewati, bisa dimatikan) + kunci potret (manifest, AndroidManifest, lock(), layar putar di HP); t7_pembuka 44/44; regresi wakil 261 kasus lulus, regresi penuh belum diulang (22 November 2026); Dokumentasi_Testing §33
 - Kesiapan deploy Vercel: vercel.json (pwa/ dan akar), .vercelignore, .gitignore, README akar; t8_vercel 17/17 (header ditiru lokal, deploy sungguhan belum dicoba); game tetap v24 (23 November 2026); Dokumentasi_Testing §34
+- Aplikasi v25-v26: tata letak lanskap dan kunci layar penuh di perangkat bergerak, menu 3 tab, dan penghapusan pemilih tingkat kesulitan
+- Aplikasi v27 (20 Desember 2026): penghapusan penuh kode tingkat kesulitan, pemilih tema (`Ikuti perangkat`/`Terang`/`Gelap`), font lokal `Baloo 2` (`kn-v27-1`), perbaikan kontras & aksesibilitas antislop, APK Android tanpa izin `INTERNET` + Capacitor 8.6.2 tersinkron (`versionCode 2`, `1.27.0`), `scripts/sync-build.js`, serta regresi penuh 42/42 suite uji lulus; Dokumentasi_Testing §35
